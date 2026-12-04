@@ -4,7 +4,7 @@
 'use strict';
 
 /* ---------- Configuración ---------- */
-const APP_VERSION = '1.16.1';           // súbelo en cada entrega (también en index.html: app.js?v=…)
+const APP_VERSION = '1.17';           // súbelo en cada entrega (también en index.html: app.js?v=…)
 const CONFIG = {
   contenidoUrl: 'contenido.json',      // en tu hosting: el mismo archivo que actualizas cada semana
   secreto: 'PP-HRMPUYVBAZI8XPAV',           // cámbialo antes de vender y úsalo igual en generador-codigos.html
@@ -53,6 +53,11 @@ const P = () => S.proyectos.find(p => p.id === S.actual) || null;
 const B32 = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function fnv(s) { let h = 0x811c9dc5; for (const ch of s) { h ^= ch.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h; }
 function checksum(cuerpo) { const h = fnv(CONFIG.secreto + cuerpo); return B32[h % 32] + B32[(h >>> 5) % 32]; }
+function normalizarCodigo(c) {
+  const x = String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  return /^AL[A-Z2-9]{10}$/.test(x) ? `AL-${x.slice(2, 6)}-${x.slice(6, 10)}-${x.slice(10)}` : String(c || '').trim().toUpperCase();
+}
+function codigoEnTexto(t) { const m = String(t || '').toUpperCase().match(/AL[\s-]?[A-Z2-9]{4}[\s-]?[A-Z2-9]{4}[\s-]?[A-Z2-9]{2}/); return m ? normalizarCodigo(m[0]) : ''; }
 function codigoValido(c) {
   const m = String(c).toUpperCase().replace(/\s/g, '').match(/^AL-([A-Z2-9]{4})-([A-Z2-9]{4})-([A-Z2-9]{2})$/);
   return !!m && checksum(m[1] + m[2]) === m[3];
@@ -186,16 +191,18 @@ const CONFIANZA = `<ul class="confianza">
   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg><span><b style="color:#fff">Al día con la industria.</b> Formatos oficiales de INDAUTOR y recomendaciones que se actualizan cada semana.</span></li>
   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg><span><b style="color:#fff">Tú tienes el control.</b> Nada se publica ni se cobra solo: todo queda listo para que tú lo revises.</span></li></ul>`;
 const LEGAL = `<p class="legal">© ${new Date().getFullYear()} Primer Play · Antena Studio · By Ferrer Leon. Todos los derechos reservados. Software, textos, plantillas y contratos protegidos por la Ley Federal del Derecho de Autor. Prohibida su copia, distribución o reventa sin autorización por escrito.</p>`;
+const INVITA = (() => { try { const q = new URLSearchParams(location.search); const c = normalizarCodigo(q.get('c') || ''); return { c: codigoValido(c) ? c : '', n: (q.get('n') || '').replace(/[<>]/g, '').trim().slice(0, 40) }; } catch { return { c: '', n: '' }; } })();
 function vistaActivacion() {
   return `<div class="gatebg"><div class="gate">
     <div class="pplogo" aria-label="Primer Play"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a45"/><stop offset=".55" stop-color="#ff2348"/><stop offset="1" stop-color="#c2185b"/></linearGradient></defs><rect x="8.00" y="6.80" width="3.29" height="34.40" rx="1.64" fill="url(#pg)"/><rect x="13.67" y="9.56" width="3.29" height="28.88" rx="1.64" fill="url(#pg)"/><rect x="19.33" y="12.32" width="3.29" height="23.36" rx="1.64" fill="url(#pg)"/><rect x="25.00" y="15.08" width="3.29" height="17.84" rx="1.64" fill="url(#pg)"/><rect x="30.67" y="17.84" width="3.29" height="12.32" rx="1.64" fill="url(#pg)"/><rect x="36.33" y="20.60" width="3.29" height="6.80" rx="1.64" fill="url(#pg)"/></svg><span><small>PRIMER</small>PLAY</span></div>
     <div class="eyebrow"><span class="onair"></span>ANTENA STUDIO · LA APP PARA LANZAR TU MÚSICA</div>
-    <h1 style="font-size:clamp(40px,11vw,64px);font-variation-settings:'wdth' 118">Tu lanzamiento, con método de estudio.</h1>
+    <h1 style="font-size:clamp(40px,11vw,64px);font-variation-settings:'wdth' 118">${INVITA.n ? `Hola, ${esc(INVITA.n)}. Tu lanzamiento empieza aquí.` : 'Tu lanzamiento, con método de estudio.'}</h1>
     <p style="font-size:18px;margin:16px 0 0;color:#d0d5dd">Plan de 20 días, contenido para redes, campañas, pitch para playlists y registro de tu obra, en un solo lugar.</p>
     ${CONFIANZA}
     <form id="fAct" style="margin-top:22px">
       <label for="codigo">Código de activación <span class="h" style="color:#98a2b3">(viene con tu paquete)</span></label>
-      <input id="codigo" autocomplete="off" autocapitalize="characters" placeholder="AL-XXXX-XXXX-XX" required>
+      <div class="row" style="gap:8px;flex-wrap:nowrap"><input id="codigo" autocomplete="off" autocapitalize="characters" placeholder="AL-XXXX-XXXX-XX" required value="${esc(INVITA.c)}" style="flex:1;min-width:0">${navigator.clipboard?.readText ? '<button type="button" class="btn" data-act="pegarCodigo" style="flex:none">Pegar</button>' : ''}</div>
+      ${INVITA.c ? '<p class="small" style="color:#a6f4c5;margin:6px 0 0">Tu código ya está escrito. Solo toca Activar.</p>' : ''}
       <p id="actErr" class="small" style="color:#ff8a9b;min-height:1.4em"></p>
       <button class="btn pri" style="width:100%">Activar</button>
     </form>
@@ -2301,6 +2308,7 @@ document.addEventListener('click', async e => {
       break;
     }
     case 'borrar': confirmar(`¿Borrar el lanzamiento “${p.titulo}” de este dispositivo?`, 'Borrar', () => { S.proyectos = S.proyectos.filter(x => x.id !== p.id); S.actual = S.proyectos[0]?.id || null; guardar(); UI.vista = 'plan'; render(); }); break;
+    case 'pegarCodigo': { try { const c = codigoEnTexto(await navigator.clipboard.readText()); if (c) { $('#codigo').value = c; $('#actErr').textContent = ''; } else $('#actErr').textContent = 'No encontré un código en lo que copiaste.'; } catch { $('#actErr').textContent = 'Tu navegador no dejó pegar. Escríbelo a mano.'; } break; }
     case 'actualizar': {
       toast('Buscando…'); { const v = await versionServidor(); if (v && v !== APP_VERSION) { forzarActualizacion(); break; } } const r = await cargarContenido(true);
       const man = await manifiestoFormatos();
@@ -2358,7 +2366,7 @@ document.addEventListener('input', e => {
 document.addEventListener('submit', async e => {
   e.preventDefault(); const f = e.target;
   if (f.id === 'fAct') {
-    const c = $('#codigo').value.trim().toUpperCase();
+    const c = normalizarCodigo($('#codigo').value);
     if (!codigoValido(c)) { $('#actErr').textContent = 'Ese código no es válido. Revísalo o pídelo a tu estudio.'; return; }
     S.activado = c; guardar(); render(); return;
   }
