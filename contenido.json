@@ -1,0 +1,1607 @@
+{
+ "version": "2026.12.04",
+ "notas": "Primera versión. Directorio verificado en diciembre 2026. Revisa la sección Novedades cada semana.",
+ "novedades": [
+  "Nuevo: campañas para canciones ya publicadas, con plan de 21 días según tu motivo (nueva versión, video, show, aniversario, tendencia…).",
+  "Nuevo: 38 contratos de la industria musical, rellenables y editables, en Word y PDF.",
+  "Nuevo: editor de plantillas tipo Canva para imágenes y videos.",
+  "Cada plan es diferente: ideas alternativas y varios textos por tarea, todo editable.",
+  "Nuevo: generador de pitch para Spotify, distribuidoras, SubmitHub y Groover.",
+  "Nuevo: crea tu smart link dentro de la app, con cuenta regresiva y pre-guardar.",
+  "Los formatos de INDAUTOR y la hoja de pago se revisan y actualizan solos cada semana.",
+  "Registro guiado: preguntas iniciales, guía campo por campo y autores guardados.",
+  "La app llena el RPDA-01 y una hoja RPDA-01-A1 por cada coautor, en un solo PDF.",
+  "Plan de 20 días (10 antes y 10 después del estreno).",
+  "Sugerencias de campaña según tus estadísticas.",
+  "Hoja de datos para registro de obra en INDAUTOR lista para imprimir."
+ ],
+ "prerequisitos": [
+  {
+   "id": "pre1",
+   "t": "Máster final aprobado (WAV 24 bit) y versión MP3 para redes"
+  },
+  {
+   "id": "pre2",
+   "t": "Portada final 3000 × 3000 px en JPG (sin logos de redes, sin URLs ni precios)"
+  },
+  {
+   "id": "pre3",
+   "t": "Canción subida a tu distribuidora con al menos 3–4 semanas de anticipación"
+  },
+  {
+   "id": "pre4",
+   "t": "Pitch enviado a Spotify for Artists (mínimo 7 días antes; ideal 3–4 semanas)"
+  },
+  {
+   "id": "pre5",
+   "t": "Códigos ISRC (grabación) asignados por tu distribuidora"
+  },
+  {
+   "id": "pre6",
+   "t": "Acuerdo de porcentajes (splits) firmado entre autores, compositores y productores"
+  },
+  {
+   "id": "pre7",
+   "t": "Obra registrada o en trámite ante INDAUTOR"
+  },
+  {
+   "id": "pre8",
+   "t": "Obra dada de alta en SACM (si eres socio) y créditos completos en la distribuidora"
+  },
+  {
+   "id": "pre9",
+   "t": "Smart link listo (créalo en Más → Smart link con el link de pre-guardar de tu distribuidora)"
+  },
+  {
+   "id": "pre10",
+   "t": "Perfiles actualizados: foto, bio y link en bio en todas tus redes"
+  }
+ ],
+ "plan": [
+  {
+   "d": -10,
+   "tema": "Arranque y teaser",
+   "tareas": [
+    {
+     "id": "a1",
+     "tipo": "tarea",
+     "titulo": "Revisa la lista de pendientes previos",
+     "detalle": "Confirma que la canción ya está en tu distribuidora con fecha de salida y manda tu pitch en Spotify for Artists (Más → Pitch para playlists te da el texto listo).",
+     "pitch": true
+    },
+    {
+     "id": "a2",
+     "tipo": "story",
+     "titulo": "Story misteriosa",
+     "detalle": "Foto o video corto en el estudio, sin revelar nada. Usa la encuesta: ¿Quieren escuchar algo nuevo?",
+     "copy": "Algo nuevo viene en camino… 👀🎧 #{tituloTag}",
+     "copys": [
+      "Algo se está cocinando en el estudio 🔥 ¿Adivinan qué es?",
+      "Muy pronto les cuento… 🎧 #{tituloTag}"
+     ],
+     "alt": [
+      {
+       "titulo": "Foto misteriosa del estudio",
+       "detalle": "Una foto en blanco y negro de un detalle: tus manos en el instrumento, la letra en papel o los audífonos. Sin explicar nada.",
+       "copys": [
+        "Nueva etapa. Pronto. 🖤",
+        "Esto ya casi está listo… ✨"
+       ]
+      },
+      {
+       "titulo": "Audio de 5 segundos",
+       "detalle": "Story con 5 segundos del instrumental (sin voz) sobre fondo negro. Pregunta: ¿qué creen que viene?",
+       "copys": [
+        "¿Lo reconocen? 👀 Pronto completo."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "d": -9,
+   "tema": "Detrás de cámaras",
+   "tareas": [
+    {
+     "id": "b1",
+     "tipo": "reel",
+     "titulo": "Reel de la grabación",
+     "detalle": "10–15 segundos de la sesión en el estudio: tomas, consola, instrumentos. Sin el coro todavía.",
+     "copy": "Así se cocinó lo que viene. Horas de estudio en {estudio} para que esto suene como lo soñamos. Muy pronto. {hashtags}",
+     "crear": "clip",
+     "copys": [
+      "Del cuarto de grabación directo a sus audífonos. Muy pronto. {hashtags}",
+      "Horas de tomas, café y mucha música. Esto viene pronto 🎙️ {hashtags}"
+     ],
+     "alt": [
+      {
+       "titulo": "Reel del antes y después",
+       "detalle": "Muestra un fragmento del demo grabado en el celular y luego cómo quedó en el estudio. A la gente le encanta ver la transformación.",
+       "crear": "clip",
+       "copys": [
+        "Así sonaba en mi celular… y así quedó en {estudio} 🤯 Pronto completa. {hashtags}",
+        "Del demo a la versión final. ¿Cuál prefieren? {hashtags}"
+       ]
+      },
+      {
+       "titulo": "Reel del equipo trabajando",
+       "detalle": "Clips cortos del productor, los músicos y tú en el estudio, con un fragmento instrumental de fondo.",
+       "crear": "clip",
+       "copys": [
+        "El equipo detrás de lo que viene 🙌 Grabado en {estudio}. {hashtags}"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b2",
+     "tipo": "tarea",
+     "titulo": "Crea tu smart link",
+     "detalle": "Pega el link de pre-guardar de tu distribuidora y tus redes en Más → Smart link. Úsalo en tu bio y en todos tus textos. El día del estreno agrega los links de cada plataforma.",
+     "smart": true
+    }
+   ]
+  },
+  {
+   "d": -8,
+   "tema": "Anuncio oficial",
+   "tareas": [
+    {
+     "id": "c1",
+     "tipo": "post",
+     "titulo": "Publica la portada y la fecha",
+     "detalle": "Post en el feed con la portada. Fija la publicación en tu perfil.",
+     "copy": "“{titulo}” sale el {fechaLarga}. {historiaCorta} Ya puedes pre-guardarla 👉 {link} {hashtags}",
+     "crear": "portada",
+     "copys": [
+      "Por fin puedo decirlo: “{titulo}” llega el {fechaLarga} 🖤 Pre-guárdala aquí 👉 {link} {hashtags}",
+      "Anótenlo: {fechaLarga}. “{titulo}”. {historiaCorta} 👉 {link} {hashtags}"
+     ],
+     "alt": [
+      {
+       "titulo": "Carrusel de anuncio",
+       "detalle": "Primera imagen: la portada. Segunda: una frase de la letra. Tercera: la fecha y “pre-guárdala”.",
+       "crear": "portada",
+       "copys": [
+        "Desliza 👉 Mi nueva canción tiene fecha. Pre-guárdala: {link} {hashtags}"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "tipo": "story",
+     "titulo": "Story con cuenta regresiva",
+     "detalle": "Usa el sticker de cuenta regresiva de Instagram con la fecha y hora del estreno. Así a tus seguidores les llega aviso automático.",
+     "alt": [
+      {
+       "titulo": "Story con encuesta de fecha",
+       "detalle": "Sube la portada y pon la encuesta: “¿Listos para el {fechaCorta}?” Sí / ¡Ya quiero!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "d": -7,
+   "tema": "Primer adelanto",
+   "tareas": [
+    {
+     "id": "d1",
+     "tipo": "reel",
+     "titulo": "Reel con el coro (15 s)",
+     "detalle": "El fragmento más pegajoso, con texto en pantalla: título y fecha. Los primeros 2 segundos deciden si la gente se queda.",
+     "copy": "Un pedacito de “{titulo}” 🎶 ¿Lo pongo completo el {fechaCorta}? Pre-guárdala: {link} {hashtags}",
+     "crear": "clip",
+     "copys": [
+      "¿Se la saben ya? 😅 “{titulo}” sale el {fechaCorta}. Pre-guárdala: {link} {hashtags}",
+      "Este pedacito no me deja dormir 🎶 “{titulo}”, {fechaCorta}. {hashtags}"
+     ],
+     "alt": [
+      {
+       "titulo": "Reel cantando en vivo el coro",
+       "detalle": "Graba con el celular cantando el coro en un lugar bonito (azotea, cuarto con luz cálida). Natural y sin edición.",
+       "copys": [
+        "Así suena sin producción. El {fechaCorta} la escuchas completa 🎤 {link} {hashtags}"
+       ]
+      },
+      {
+       "titulo": "Reel con la letra en pantalla",
+       "detalle": "Fragmento de 15 segundos con la frase más fuerte de la letra escrita en pantalla.",
+       "crear": "clip",
+       "copys": [
+        "Esta frase dice todo. “{titulo}”, {fechaCorta} ✍️ {hashtags}"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "d2",
+     "tipo": "mensaje",
+     "titulo": "Primer mensaje a tus contactos cercanos",
+     "detalle": "Solo a familia, amigos y gente que te sigue de verdad. Usa la plantilla “Anuncio” en Mensajes.",
+     "msg": "anuncio"
+    }
+   ]
+  },
+  {
+   "d": -6,
+   "tema": "Conexión",
+   "tareas": [
+    {
+     "id": "e1",
+     "tipo": "story",
+     "titulo": "Caja de preguntas",
+     "detalle": "“Pregúntame lo que quieras de la canción”. Responde las mejores en stories durante el día.",
+     "alt": [
+      {
+       "titulo": "Story “Esto o aquello”",
+       "detalle": "Encuestas rápidas: ¿balada o fiesta? ¿madrugada o tarde? Al final: “la canción que viene es para…”."
+      },
+      {
+       "titulo": "Story mostrando la letra a mano",
+       "detalle": "Foto de la libreta o nota del celular donde escribiste la canción. Pregunta qué creen que dice."
+      }
+     ]
+    },
+    {
+     "id": "e2",
+     "tipo": "tarea",
+     "titulo": "Arma tu lista de medios y curadores",
+     "detalle": "10–20 contactos: radio local, blogs, podcasts, curadores de playlists independientes de tu género y {ciudad}."
+    }
+   ]
+  },
+  {
+   "d": -5,
+   "tema": "La historia",
+   "tareas": [
+    {
+     "id": "f1",
+     "tipo": "reel",
+     "titulo": "Reel hablando a cámara",
+     "detalle": "30–45 s contando de dónde nació la canción. Natural, sin guion leído.",
+     "copy": "{historia} Así nació “{titulo}”. El {fechaCorta} la escuchas completa. {hashtags}",
+     "copys": [
+      "Les cuento de dónde salió “{titulo}” 🎙️ {historiaCorta} {hashtags}",
+      "Nunca había contado esto… {historiaCorta} El {fechaCorta} sale “{titulo}”. {hashtags}"
+     ],
+     "alt": [
+      {
+       "titulo": "Reel “3 cosas de la canción”",
+       "detalle": "Tres datos rápidos en pantalla con tu voz en off: dónde nació, qué la inspiró y un detalle de la grabación.",
+       "copys": [
+        "3 cosas que tienes que saber de “{titulo}” antes del {fechaCorta} 👇 {hashtags}"
+       ]
+      },
+      {
+       "titulo": "Reel leyendo un mensaje",
+       "detalle": "Lee en voz alta un mensaje (real o una carta tuya) relacionado con el tema de la canción y corta al coro.",
+       "copys": [
+        "Para quien necesite escuchar esto… “{titulo}”, {fechaCorta}. {hashtags}"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "f2",
+     "tipo": "mensaje",
+     "titulo": "Correo a medios y radio",
+     "detalle": "Envía la nota de prensa de la plantilla “Medios” con tu portada y un link privado de escucha.",
+     "msg": "medios"
+    }
+   ]
+  },
+  {
+   "d": -4,
+   "tema": "Créditos y equipo",
+   "tareas": [
+    {
+     "id": "g1",
+     "tipo": "post",
+     "titulo": "Carrusel de créditos",
+     "detalle": "Foto del equipo, fragmento de letra y créditos: composición, producción, grabación, mezcla y máster. Etiqueta a todos.",
+     "copy": "Esta canción no la hice sola/o. Gracias a todo el equipo detrás de “{titulo}” 🙌 Grabada y producida en {estudio}. Faltan 4 días. {hashtags}",
+     "copys": [
+      "Gracias a todos los que hicieron posible “{titulo}” 💛 Producida en {estudio}. {hashtags}",
+      "Detrás de cada canción hay un equipo increíble 🎚️ “{titulo}”, en 4 días. {hashtags}"
+     ],
+     "alt": [
+      {
+       "titulo": "Reel presentando al equipo",
+       "detalle": "Cada persona del equipo dice su nombre y qué hizo en la canción en 2 segundos. Termina contigo.",
+       "copys": [
+        "Conozcan al equipo de “{titulo}” 🙌 Grabada en {estudio}. {hashtags}"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "g2",
+     "tipo": "ads",
+     "titulo": "Prepara la campaña de calentamiento",
+     "detalle": "Revisa en Campañas el anuncio “Calentamiento”, déjalo armado en Ads Manager y apruébalo tú mismo antes de activarlo.",
+     "requiereAds": true
+    }
+   ]
+  },
+  {
+   "d": -3,
+   "tema": "Tendencia",
+   "tareas": [
+    {
+     "id": "h1",
+     "tipo": "reel",
+     "titulo": "Reel con formato de tendencia",
+     "detalle": "Usa un formato que esté de moda (transición, lip sync, “POV”) con tu canción de fondo.",
+     "copy": "POV: faltan 3 días para “{titulo}” 🔥 {hashtags}",
+     "crear": "clip",
+     "copys": [
+      "Faltan 3 días y yo así 😂 “{titulo}”. {hashtags}",
+      "Cuando por fin sale tu canción… 3 días 🔥 {hashtags}"
+     ],
+     "alt": [
+      {
+       "titulo": "Reel de reacción",
+       "detalle": "Graba a un amigo o familiar escuchando la canción por primera vez y su reacción.",
+       "copys": [
+        "Le enseñé “{titulo}” a mi mamá y… 🥹 Faltan 3 días. {hashtags}"
+       ]
+      },
+      {
+       "titulo": "Reel de transición con la portada",
+       "detalle": "Empieza con tu cara normal y con un corte al ritmo aparece la portada. Usa el coro de fondo.",
+       "crear": "clip",
+       "copys": [
+        "3… 2… 1… “{titulo}” 🔥 {hashtags}"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "h2",
+     "tipo": "ads",
+     "titulo": "Activa la campaña de calentamiento",
+     "detalle": "Solo si ya la revisaste. Presupuesto diario según tu plan en Campañas.",
+     "requiereAds": true
+    }
+   ]
+  },
+  {
+   "d": -2,
+   "tema": "Recordatorio",
+   "tareas": [
+    {
+     "id": "i1",
+     "tipo": "story",
+     "titulo": "Story de cuenta regresiva",
+     "detalle": "Vuelve a compartir el sticker de cuenta regresiva con un pedacito de audio.",
+     "alt": [
+      {
+       "titulo": "Story de cuenta regresiva con foto vieja",
+       "detalle": "Una foto tuya de niño o de tus inicios: “Este niño no sabía que en 2 días…”."
+      }
+     ]
+    },
+    {
+     "id": "i2",
+     "tipo": "mensaje",
+     "titulo": "Recordatorio de pre-guardado",
+     "detalle": "Solo a quien no respondió al primer mensaje. Plantilla “Recordatorio”.",
+     "msg": "recordatorio"
+    }
+   ]
+  },
+  {
+   "d": -1,
+   "tema": "Víspera",
+   "tareas": [
+    {
+     "id": "j1",
+     "tipo": "post",
+     "titulo": "Post “Mañana”",
+     "detalle": "Imagen de portada o foto tuya con el texto MAÑANA.",
+     "copy": "Mañana. “{titulo}” ✨ Pon la alarma. {hashtags}",
+     "crear": "portada",
+     "copys": [
+      "Mañana a la medianoche 🌙 “{titulo}”. {hashtags}",
+      "Última noche sin “{titulo}” en el mundo. Mañana es el día ✨ {hashtags}"
+     ],
+     "alt": [
+      {
+       "titulo": "Reel “Así me siento”",
+       "detalle": "Video corto tuyo la noche antes, nervioso o emocionado, hablando a cámara 10 segundos.",
+       "copys": [
+        "No voy a poder dormir 😅 Mañana sale “{titulo}”. {hashtags}"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "j2",
+     "tipo": "tarea",
+     "titulo": "Deja todo listo para el día del estreno",
+     "detalle": "Textos copiados, clips exportados, link en bio actualizado y un horario para el live."
+    }
+   ]
+  },
+  {
+   "d": 0,
+   "tema": "¡Día del estreno!",
+   "tareas": [
+    {
+     "id": "k1",
+     "tipo": "post",
+     "titulo": "Post de estreno",
+     "detalle": "Portada o foto principal. Publícalo temprano y fíjalo en tu perfil.",
+     "copy": "YA SALIÓ 🎉 “{titulo}” está disponible en todas las plataformas. Escúchala, guárdala y compártela, eso nos ayuda muchísimo 🙏 👉 {link} {hashtags}",
+     "crear": "portada",
+     "copys": [
+      "Hoy es el día 🙏 “{titulo}” ya está en todas las plataformas. Si te gusta, guárdala y compártela: {link} {hashtags}",
+      "Ya es suya 💛 “{titulo}” disponible en todas las plataformas 👉 {link} {hashtags}"
+     ]
+    },
+    {
+     "id": "k2",
+     "tipo": "reel",
+     "titulo": "Reel de estreno",
+     "detalle": "El mejor fragmento, con texto “Ya disponible”.",
+     "copy": "“{titulo}” ya está fuera 🎧 Link en mi perfil. {hashtags}",
+     "crear": "clip",
+     "copys": [
+      "Escúchala completa 👉 link en mi perfil 🎧 “{titulo}” {hashtags}",
+      "Ya salió y ya la pueden cantar 🎤 “{titulo}”. {hashtags}"
+     ],
+     "alt": [
+      {
+       "titulo": "Reel escuchando la canción en la calle",
+       "detalle": "Graba cuando le das play a tu canción por primera vez en Spotify (en el coche o en la calle) y tu reacción.",
+       "copys": [
+        "La primera vez que escucho “{titulo}” en Spotify 🥹 Ya disponible. {hashtags}"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "k3",
+     "tipo": "mensaje",
+     "titulo": "Mensaje de “ya salió”",
+     "detalle": "A tus contactos cercanos, personalizado con su nombre. Plantilla “Estreno”.",
+     "msg": "estreno"
+    },
+    {
+     "id": "k4",
+     "tipo": "story",
+     "titulo": "Stories durante el día",
+     "detalle": "3–5 stories con el sticker de enlace a tu smart link (ya cambió solo a “Escuchar”), reacciones y repost de quien comparta. Agrega hoy los links de cada plataforma en Más → Smart link. Haz un live corto en la noche.",
+     "smart": true
+    },
+    {
+     "id": "k5",
+     "tipo": "ads",
+     "titulo": "Activa la campaña de estreno",
+     "detalle": "Revisa y activa el anuncio “Estreno” (tráfico a tu link).",
+     "requiereAds": true
+    }
+   ]
+  },
+  {
+   "d": 1,
+   "tema": "Gratitud",
+   "tareas": [
+    {
+     "id": "l1",
+     "tipo": "story",
+     "titulo": "Comparte reacciones",
+     "detalle": "Repostea a quien te etiquetó. Agradece por nombre."
+    },
+    {
+     "id": "l2",
+     "tipo": "tarea",
+     "titulo": "Responde comentarios y mensajes",
+     "detalle": "Contesta todo en las primeras 48 horas; el algoritmo premia la conversación."
+    }
+   ]
+  },
+  {
+   "d": 2,
+   "tema": "Segundo fragmento",
+   "tareas": [
+    {
+     "id": "m1",
+     "tipo": "reel",
+     "titulo": "Reel con otra parte de la canción",
+     "detalle": "Elige un verso o puente diferente al coro.",
+     "copy": "Esta parte de “{titulo}” es mi favorita 🥹 ¿Y la tuya? {hashtags}",
+     "crear": "clip",
+     "copys": [
+      "¿Ya encontraron esta parte? 👀 “{titulo}” {hashtags}",
+      "La parte que más me costó escribir ✍️ “{titulo}”. {hashtags}"
+     ],
+     "alt": [
+      {
+       "titulo": "Reel con comentarios de fans",
+       "detalle": "Pon en pantalla comentarios reales que te dejaron sobre la canción y de fondo el fragmento que mencionan.",
+       "crear": "clip",
+       "copys": [
+        "Sus mensajes sobre “{titulo}” 🥹 Gracias. {hashtags}"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m2",
+     "tipo": "revision",
+     "titulo": "Primera revisión de números",
+     "detalle": "Mira Spotify for Artists y las estadísticas de Meta. Captúralas en Campañas → Mis números."
+    }
+   ]
+  },
+  {
+   "d": 3,
+   "tema": "Ajuste",
+   "tareas": [
+    {
+     "id": "n1",
+     "tipo": "ads",
+     "titulo": "Ajusta tu campaña",
+     "detalle": "Captura tus métricas en Campañas y revisa las sugerencias antes de cambiar algo.",
+     "requiereAds": true
+    },
+    {
+     "id": "n2",
+     "tipo": "mensaje",
+     "titulo": "Pitch a curadores y plataformas de playlists",
+     "detalle": "Usa Más → Pitch para playlists para SubmitHub y Groover, y la plantilla “Curadores” para escribir directo. Personaliza cada mensaje con el nombre de la playlist.",
+     "msg": "curadores",
+     "pitch": true
+    }
+   ]
+  },
+  {
+   "d": 4,
+   "tema": "Versión íntima",
+   "tareas": [
+    {
+     "id": "o1",
+     "tipo": "reel",
+     "titulo": "Versión acústica o en vivo",
+     "detalle": "Un minuto tocando la canción en el estudio, sin producción. Muestra que es real.",
+     "copy": "“{titulo}” en versión íntima, desde {estudio}. {hashtags}",
+     "copys": [
+      "Así nació, así la tocamos 🎸 “{titulo}” desde {estudio}. {hashtags}",
+      "Sin producción, solo la canción 🤍 “{titulo}”. {hashtags}"
+     ],
+     "alt": [
+      {
+       "titulo": "Tutorial: cómo se toca",
+       "detalle": "Enseña los acordes o la melodía principal en 30 segundos. Los músicos la comparten mucho.",
+       "copys": [
+        "Así se toca “{titulo}” 🎸 Guarda este video para aprenderla. {hashtags}"
+       ]
+      },
+      {
+       "titulo": "Versión con otro instrumento",
+       "detalle": "Toca la canción en un instrumento distinto (piano, armónica, ukulele) para mostrar otra cara.",
+       "copys": [
+        "“{titulo}” en otra versión 🎹 ¿Cuál les gusta más? {hashtags}"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "d": 5,
+   "tema": "Curiosidades",
+   "tareas": [
+    {
+     "id": "p1",
+     "tipo": "post",
+     "titulo": "Carrusel “5 cosas de la canción”",
+     "detalle": "Datos curiosos: dónde se escribió, cuántas tomas, el instrumento raro, un error que se quedó.",
+     "copy": "5 cosas que no sabías de “{titulo}” 👉 desliza. ¿Cuál te sorprendió? {hashtags}",
+     "copys": [
+      "Datos curiosos de “{titulo}” 👉 Desliza. {hashtags}",
+      "Lo que nadie sabe de “{titulo}” 🤫 Desliza. {hashtags}"
+     ],
+     "alt": [
+      {
+       "titulo": "Carrusel con la letra completa",
+       "detalle": "La letra completa en varias imágenes con tu tipografía y color. Invita a guardarlo.",
+       "copys": [
+        "La letra de “{titulo}” para que la canten conmigo 🎤 Guárdalo. {hashtags}"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p2",
+     "tipo": "mensaje",
+     "titulo": "Seguimiento a medios",
+     "detalle": "Reenvía tu nota a quien no contestó, ahora con el link público.",
+     "msg": "medios"
+    }
+   ]
+  },
+  {
+   "d": 6,
+   "tema": "Comunidad",
+   "tareas": [
+    {
+     "id": "q1",
+     "tipo": "reel",
+     "titulo": "Reel con tu público o con otro creador",
+     "detalle": "Colabora con otro músico o creador de tu ciudad, o junta videos de seguidores usando tu audio.",
+     "crear": "clip",
+     "alt": [
+      {
+       "titulo": "Reto con tu audio",
+       "detalle": "Propón un reto simple con tu canción (un paso, un gesto, una frase) y invita a hacerlo usando tu audio.",
+       "crear": "clip"
+      },
+      {
+       "titulo": "Dueto o stitch",
+       "detalle": "Invita a otros músicos a hacer dueto con tu video tocando o cantando una parte."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "d": 7,
+   "tema": "Balance semanal",
+   "tareas": [
+    {
+     "id": "r1",
+     "tipo": "revision",
+     "titulo": "Revisión de la primera semana",
+     "detalle": "Captura tus números y compara con el día 2. Identifica el post y el anuncio que mejor funcionaron."
+    },
+    {
+     "id": "r2",
+     "tipo": "ads",
+     "titulo": "Refuerza el anuncio ganador",
+     "detalle": "Si las sugerencias lo indican, sube el presupuesto del mejor anuncio de forma gradual (20–30%).",
+     "requiereAds": true
+    },
+    {
+     "id": "r3",
+     "tipo": "mensaje",
+     "titulo": "Agradecimiento",
+     "detalle": "Mensaje de gracias a quien te apoyó. Plantilla “Gracias”.",
+     "msg": "gracias"
+    }
+   ]
+  },
+  {
+   "d": 8,
+   "tema": "Letra",
+   "tareas": [
+    {
+     "id": "s1",
+     "tipo": "reel",
+     "titulo": "Video con la letra en pantalla",
+     "detalle": "Un fragmento con la letra sincronizada. Funciona muy bien para que la gente la cante.",
+     "copy": "Para que te la aprendas 🎤 “{titulo}”. {hashtags}",
+     "crear": "clip",
+     "copys": [
+      "Cántala conmigo 🎤 “{titulo}”. {hashtags}",
+      "Esta parte es para gritarla 🗣️ “{titulo}”. {hashtags}"
+     ],
+     "alt": [
+      {
+       "titulo": "Video de la letra en una libreta",
+       "detalle": "Graba tu mano señalando la letra escrita en una libreta mientras suena la canción.",
+       "copys": [
+        "Así la escribí ✍️ “{titulo}”. {hashtags}"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "d": 9,
+   "tema": "En vivo",
+   "tareas": [
+    {
+     "id": "t1",
+     "tipo": "story",
+     "titulo": "Live o sesión de preguntas",
+     "detalle": "Platica cómo te ha ido con el estreno y toca la canción en vivo.",
+     "alt": [
+      {
+       "titulo": "Sesión de preguntas en stories",
+       "detalle": "Abre la caja de preguntas y responde en video corto las 5 mejores."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "d": 10,
+   "tema": "Cierre y siguiente paso",
+   "tareas": [
+    {
+     "id": "u1",
+     "tipo": "post",
+     "titulo": "Post de cierre",
+     "detalle": "Agradece los resultados (reproducciones, ciudades, mensajes) sin exagerar números.",
+     "copy": "Diez días de “{titulo}” y no me queda más que decir GRACIAS 🙏 Esto apenas empieza. {hashtags}",
+     "copys": [
+      "Gracias por hacer de “{titulo}” algo tan especial 💛 Esto apenas comienza. {hashtags}",
+      "10 días de “{titulo}”. Gracias por cada play, cada mensaje y cada vez que la compartieron 🙏 {hashtags}"
+     ],
+     "alt": [
+      {
+       "titulo": "Reel resumen del lanzamiento",
+       "detalle": "Junta los mejores momentos de estos 20 días: estudio, estreno, reacciones y mensajes.",
+       "crear": "clip",
+       "copys": [
+        "Así se vivió el lanzamiento de “{titulo}” 🎬 Gracias. {hashtags}"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "u2",
+     "tipo": "revision",
+     "titulo": "Reporte final y plan de mantenimiento",
+     "detalle": "Guarda tus números finales. Desde ahora: 2–3 publicaciones por semana sobre la canción y empieza a planear el siguiente sencillo."
+    }
+   ]
+  }
+ ],
+ "hashtags": {
+  "Regional mexicano": "#RegionalMexicano #MúsicaMexicana #NuevaMúsica",
+  "Banda / Norteño": "#Banda #Norteño #MúsicaMexicana",
+  "Corridos": "#Corridos #CorridosTumbados #MúsicaMexicana",
+  "Pop": "#Pop #PopLatino #NuevaMúsica",
+  "Rock": "#Rock #RockMexicano #RockEnEspañol",
+  "Urbano / Reggaetón": "#Urbano #Reggaeton #NuevaMúsica",
+  "Cumbia": "#Cumbia #CumbiaMexicana #Baile",
+  "Balada / Romántica": "#Balada #MúsicaRomántica #NuevaMúsica",
+  "Indie / Alternativo": "#Indie #IndieMexicano #MúsicaAlternativa",
+  "Jazz / Blues": "#Jazz #Blues #MúsicaEnVivo",
+  "Electrónica": "#MúsicaElectrónica #Electronic #NuevaMúsica",
+  "Cristiana": "#MúsicaCristiana #Adoración #NuevaMúsica",
+  "Otro": "#NuevaMúsica #MúsicaIndependiente #Estreno"
+ },
+ "mensajes": [
+  {
+   "id": "anuncio",
+   "titulo": "Anuncio (7 días antes)",
+   "canal": "WhatsApp / DM",
+   "cercano": "¡Hola, {nombre}! Te cuento antes que a nadie: el {fechaLarga} sale mi nueva canción, “{titulo}”. Me haría mucha ilusión que la pre-guardes para que te llegue apenas salga 👉 {link}\nGracias por apoyarme siempre 🙌",
+   "formal": "Hola {nombre}, te comparto que el {fechaLarga} estreno mi nuevo sencillo, “{titulo}”. Si te interesa, puedes pre-guardarlo aquí: {link}\nTe agradezco mucho el apoyo. Saludos, {artista}."
+  },
+  {
+   "id": "recordatorio",
+   "titulo": "Recordatorio (2 días antes)",
+   "canal": "WhatsApp / DM",
+   "cercano": "{nombre}, ¡ya casi! En 2 días sale “{titulo}”. Si todavía no la pre-guardas, aquí está el link: {link} 🎧 (Prometo no ser intenso/a, es el último aviso antes del estreno 😅)",
+   "formal": "Hola {nombre}, un breve recordatorio: “{titulo}” sale este {fechaLarga}. Link de pre-guardado: {link}\nGracias de nuevo."
+  },
+  {
+   "id": "estreno",
+   "titulo": "Estreno (día 0)",
+   "canal": "WhatsApp / DM",
+   "cercano": "¡{nombre}, YA SALIÓ! 🎉 “{titulo}” ya está en todas las plataformas: {link}\nSi te gusta, guárdala en tu biblioteca y compártela, eso me ayuda un montón. ¡Gracias!",
+   "formal": "Hola {nombre}, “{titulo}” ya está disponible en todas las plataformas digitales: {link}\nAgradezco mucho que la escuches y, si te gusta, la compartas."
+  },
+  {
+   "id": "gracias",
+   "titulo": "Agradecimiento (1 semana después)",
+   "canal": "WhatsApp / DM",
+   "cercano": "{nombre}, solo quería darte las gracias por escuchar y compartir “{titulo}”. No sabes lo que significa para mí 🙏",
+   "formal": "{nombre}, muchas gracias por tu apoyo con el lanzamiento de “{titulo}”. Lo valoro mucho. Saludos, {artista}."
+  },
+  {
+   "id": "medios",
+   "titulo": "Nota para medios y radio",
+   "canal": "Correo",
+   "asunto": "Estreno: {artista} – “{titulo}” ({fechaCorta})",
+   "cercano": "Hola {nombre}:\n\nSoy {artista}, músico de {ciudad}. Te escribo para compartirte mi nuevo sencillo, “{titulo}”, que sale el {fechaLarga}.\n\n{historia}\n\nGénero: {genero}\nProducción y grabación: {estudio}\nEscúchalo aquí: {link}\n\nAdjunto portada y fotos en alta resolución. Con gusto doy entrevista o sesión en vivo si les interesa.\n\nGracias por tu tiempo,\n{artista}\n{contacto}",
+   "formal": "Estimado/a {nombre}:\n\nMe permito presentarle el nuevo sencillo de {artista}, “{titulo}”, con fecha de estreno el {fechaLarga}.\n\n{historia}\n\nFicha técnica\nGénero: {genero}\nProducción y grabación: {estudio}\nEnlace de escucha: {link}\n\nQuedo a sus órdenes para entrevistas, sesiones en vivo o material adicional.\n\nAtentamente,\n{artista}\n{contacto}"
+  },
+  {
+   "id": "curadores",
+   "titulo": "Pitch a curadores de playlists",
+   "canal": "Correo / DM",
+   "asunto": "Propuesta para tu playlist: “{titulo}” – {artista}",
+   "cercano": "¡Hola, {nombre}! Sigo tu playlist y creo que “{titulo}” podría encajar bien ahí. Es {genero} y salió el {fechaLarga}.\n{historiaCorta}\nLink: {link}\nSi no va con tu playlist, sin problema. ¡Gracias por escuchar!",
+   "formal": "Hola {nombre}, le comparto “{titulo}” de {artista} ({genero}), publicada el {fechaLarga}, por si considera que encaja en su playlist.\nEnlace: {link}\nGracias por su tiempo."
+  }
+ ],
+ "antiSpam": [
+  "Máximo 3 mensajes por persona en todo el lanzamiento (anuncio, recordatorio y estreno).",
+  "Escribe el nombre de cada persona. Un mensaje personal funciona mucho mejor que uno masivo.",
+  "No uses listas de difusión con gente que no te conoce, ni grupos ajenos.",
+  "Si alguien no responde o te pide no recibir más mensajes, respétalo.",
+  "A medios y curadores: un correo y, como máximo, un seguimiento después de 5 días."
+ ],
+ "ads": {
+  "reparto": {
+   "pre": 0.3,
+   "post": 0.7
+  },
+  "umbrales": {
+   "ctrBajo": 0.8,
+   "ctrBueno": 1.5,
+   "cpcAlto": 8,
+   "frecuenciaAlta": 3,
+   "retencionBaja": 25,
+   "guardadosBuenos": 20
+  },
+  "nota": "Los umbrales son referencias generales para lanzamientos independientes en México; varían según el género, la ciudad y la temporada.",
+  "dondeVer": [
+   {
+    "t": "Estadísticas de Instagram",
+    "d": "En la app: tu perfil → Panel profesional → Estadísticas. Revisa alcance, reproducciones, guardados y compartidos por reel."
+   },
+   {
+    "t": "Meta Business Suite",
+    "d": "business.facebook.com → Estadísticas. Facebook e Instagram juntos, con comparación por fechas.",
+    "url": "https://business.facebook.com"
+   },
+   {
+    "t": "Administrador de anuncios (Ads Manager)",
+    "d": "adsmanager.facebook.com. Columnas clave: alcance, frecuencia, CTR (de enlace), CPC, costo por resultado, reproducciones de video.",
+    "url": "https://adsmanager.facebook.com"
+   },
+   {
+    "t": "Spotify for Artists",
+    "d": "Oyentes, reproducciones, guardados, de dónde vienen (playlists, perfil, búsqueda) y ciudades.",
+    "url": "https://artists.spotify.com"
+   },
+   {
+    "t": "YouTube Studio",
+    "d": "Visualizaciones, retención y fuentes de tráfico de tus videos y Shorts.",
+    "url": "https://studio.youtube.com"
+   },
+   {
+    "t": "TikTok Studio",
+    "d": "Desde la app: Perfil → menú → TikTok Studio → Estadísticas."
+   }
+  ],
+  "pasosPresupuesto": [
+   "Entra a Ads Manager (adsmanager.facebook.com) con la cuenta que administra tu página o perfil de artista.",
+   "Abre Configuración de pagos (Facturación y pagos) y agrega un método de pago: tarjeta de débito o crédito, PayPal, o saldo prepagado si aparece disponible en tu cuenta.",
+   "Si prefieres controlar el gasto, define un límite de gasto de la cuenta en esa misma sección.",
+   "Para cambiar el presupuesto de una campaña: selecciónala → Editar → Presupuesto. Sube de 20 a 30% a la vez, cada 2 o 3 días; un cambio brusco reinicia la fase de aprendizaje.",
+   "Antes de publicar, revisa siempre: público, fechas de inicio y fin, presupuesto diario o total y vista previa del anuncio en celular.",
+   "Nunca compartas tu contraseña. Si alguien te ayuda, agrégalo como socio o administrador desde la configuración de tu portafolio comercial."
+  ]
+ },
+ "registro": {
+  "pasos": [
+   "Contesta las preguntas iniciales: con eso la app sabe qué formatos necesitas.",
+   "Llena el cuestionario con ayuda de la guía y toca “Llenar formato oficial (PDF)”: la app rellena el RPDA-01 vigente y, si hay coautores, una hoja RPDA-01-A1 por cada uno, en un solo PDF.",
+   "Si tu canción se basa en varias obras existentes, descarga también la hoja RPDA-01-A2 desde la sección de formatos oficiales.",
+   "Descarga la hoja de ayuda para el pago y paga los derechos en tu banco o banca en línea. Guarda el comprobante.",
+   "Prepara dos ejemplares idénticos de la obra (audio y letra), rotulados con título y autor.",
+   "Imprime el formato, fírmalo a mano en la página 4 y entrégalo con tus documentos en INDAUTOR o envíalo como indique el procedimiento vigente."
+  ],
+  "linkFormato": "https://www.indautor.gob.mx",
+  "linkPago": "https://www.indautor.gob.mx/servicios/documentos_registro/hapINDAUTOR-01-001.pdf",
+  "aviso": "En 2026 INDAUTOR recibe el registro en sus oficinas de la Ciudad de México y, mientras su sistema en línea siga suspendido, también por correo electrónico. Confirma el procedimiento vigente antes de enviar tu expediente.",
+  "tarifa": "$367 por obra en 2026, según la información publicada para este año. Verifica el monto en la hoja de ayuda antes de pagar."
+ },
+ "directorio": [
+  {
+   "nombre": "INDAUTOR",
+   "largo": "Instituto Nacional del Derecho de Autor",
+   "para": "Registro de obras (letra y música), contratos y reservas de derechos (por ejemplo, nombre artístico).",
+   "tel": [
+    "800 228 3400",
+    "55 3601 8210"
+   ],
+   "correo": [
+    "indautor@cultura.gob.mx"
+   ],
+   "dir": "Puebla 143, Col. Roma Norte, Cuauhtémoc, 06700, CDMX",
+   "web": "https://www.indautor.gob.mx"
+  },
+  {
+   "nombre": "IMPI",
+   "largo": "Instituto Mexicano de la Propiedad Industrial",
+   "para": "Registro de marca: tu nombre artístico o logo como marca comercial.",
+   "tel": [
+    "55 5624 0400",
+    "800 570 5990"
+   ],
+   "correo": [
+    "buzon@impi.gob.mx"
+   ],
+   "dir": "Periférico Sur 3106, Jardines del Pedregal, Álvaro Obregón, 01900, CDMX",
+   "web": "https://www.gob.mx/impi",
+   "extra": "Asesoría virtual con cita: citas.impi.gob.mx"
+  },
+  {
+   "nombre": "SACM",
+   "largo": "Sociedad de Autores y Compositores de México",
+   "para": "Si compones: cobra y reparte las regalías por uso público de tus obras (radio, TV, conciertos, plataformas).",
+   "tel": [
+    "55 5623 6000",
+    "800 719 5891 (orientación)",
+    "800 714 1713 (registro)"
+   ],
+   "correo": [
+    "registroenlinea@sacm.org.mx",
+    "atencion.soc@sacm.org.mx",
+    "dir.juridica@sacm.org.mx"
+   ],
+   "dir": "Real de Mayorazgo 129, Col. Xoco, Benito Juárez, 03330, CDMX",
+   "web": "https://www.sacm.org.mx"
+  },
+  {
+   "nombre": "ANDI",
+   "largo": "Asociación Nacional de Intérpretes",
+   "para": "Si cantas o tocas en la grabación: cobra regalías como intérprete. Ofrece asesoría jurídica a socios.",
+   "tel": [
+    "55 5525 4059"
+   ],
+   "correo": [
+    "atencionalsocio@andi.org.mx",
+    "tramites@andi.org.mx"
+   ],
+   "dir": "Tonalá 60, Col. Roma, Cuauhtémoc, 06700, CDMX",
+   "web": "https://www.andi.org.mx"
+  },
+  {
+   "nombre": "SOMEXFON",
+   "largo": "Sociedad Mexicana de Productores de Fonogramas, Videogramas y Multimedia",
+   "para": "Si eres dueño del máster (productor fonográfico): cobra por la comunicación pública de tus grabaciones.",
+   "tel": [
+    "55 8595 7401"
+   ],
+   "correo": [],
+   "dir": "Blvd. Miguel de Cervantes Saavedra 259, Edif. B, piso 4, Col. Granada, Miguel Hidalgo, 11520, CDMX",
+   "web": "https://www.somexfon.com"
+  }
+ ],
+ "legal": [
+  {
+   "t": "Autor, intérprete y productor: tres derechos distintos",
+   "c": "Una canción grabada tiene tres capas. La obra (letra y música) es de quien la compone: derecho de autor. La interpretación es de quien canta o toca: derecho conexo de intérprete. La grabación o máster es de quien la paga y produce: derecho conexo de productor de fonogramas. Cada capa cobra por su lado y tiene su propia sociedad de gestión: SACM, ANDI y SOMEXFON."
+  },
+  {
+   "t": "¿Tengo que registrar mi canción?",
+   "c": "En México la protección nace en el momento en que la obra queda fijada (grabada o escrita); no depende del registro. Pero registrarla en INDAUTOR te da una prueba con fecha cierta de que es tuya, y eso pesa mucho si alguna vez hay un conflicto. Regístrala antes de publicarla."
+  },
+  {
+   "t": "Porcentajes (splits): acuérdalos antes de lanzar",
+   "c": "Si varias personas compusieron, pongan por escrito qué porcentaje de la obra le toca a cada quien, por separado de la letra y de la música si quieren. Ese mismo porcentaje se usa en INDAUTOR, SACM y la distribuidora. Hacerlo después del estreno casi siempre trae problemas."
+  },
+  {
+   "t": "¿De dónde salen las regalías?",
+   "c": "De streaming, por el máster: la distribuidora te paga lo que generan las reproducciones, menos su comisión. Por la composición: las plataformas, la radio, la TV y los lugares con música pagan derechos que cobra SACM y reparte entre sus socios. Por la interpretación y el máster en uso público: ANDI y SOMEXFON. Si no estás dado de alta, ese dinero no te llega."
+  },
+  {
+   "t": "ISRC e ISWC",
+   "c": "El ISRC identifica cada grabación; normalmente lo asigna tu distribuidora. El ISWC identifica la obra (la composición) y lo gestiona la sociedad de autores. Guarda ambos: sirven para que tus reproducciones se paguen a quien corresponde."
+  },
+  {
+   "t": "Contrato con tu distribuidora",
+   "c": "Antes de firmar revisa: porcentaje de comisión, si es exclusivo, cuánto dura, cómo cancelas y si se quedan con algún derecho sobre tu máster. Las distribuidoras digitales comunes no deberían quedarse con la propiedad de tu grabación."
+  },
+  {
+   "t": "Ceder derechos: lee con calma",
+   "c": "Los derechos patrimoniales (explotar la obra) se pueden ceder o licenciar; los morales (que se te reconozca como autor) no se pueden ceder. La Ley Federal del Derecho de Autor establece que, si el contrato no dice plazo, la transmisión dura 5 años, y que pasar de 15 años solo se justifica en casos excepcionales. Desconfía de contratos de por vida o sin regalías."
+  },
+  {
+   "t": "Covers, samples e IA",
+   "c": "Para publicar un cover necesitas la licencia de la obra (normalmente a través de tu distribuidora o la editora). Usar un fragmento de otra grabación (sample) requiere permiso del dueño del máster y de los autores. Si usas inteligencia artificial, revisa los términos de la herramienta y de tu distribuidora: muchas piden declararlo."
+  },
+  {
+   "t": "Tu nombre artístico",
+   "c": "Hay dos vías que se complementan: la reserva de derechos al uso exclusivo de nombre artístico en INDAUTOR, y el registro de marca en IMPI (por ejemplo, para servicios de entretenimiento y grabaciones). Si piensas vender mercancía o dar conciertos con tu nombre, considera ambas."
+  },
+  {
+   "t": "Cuándo sí necesitas un abogado",
+   "c": "Contratos con disquera, editora o manager; disputas de autoría; uso de tu música sin permiso; o cualquier documento que te pida ceder derechos. ANDI y SACM ofrecen orientación jurídica a sus socios."
+  }
+ ],
+ "avisoLegal": "Esta sección es orientación general, no asesoría legal. Para un caso concreto consulta a un abogado especialista en propiedad intelectual.",
+ "motivos": [
+  {
+   "id": "impulso",
+   "t": "Darle una segunda vida",
+   "d": "Salió hace tiempo y no tuvo el alcance que merecía.",
+   "etiqueta": "Escúchala ya",
+   "gancho": "Esta canción merece llegar a más gente"
+  },
+  {
+   "id": "version",
+   "t": "Estreno una nueva versión",
+   "d": "Acústica, en vivo, remix, sped up, a dueto…",
+   "etiqueta": "Nueva versión",
+   "gancho": "Hay una nueva versión de «{titulo}»: {detalle}"
+  },
+  {
+   "id": "video",
+   "t": "Estreno un video",
+   "d": "Video oficial, con letra o visualizer.",
+   "etiqueta": "Nuevo video",
+   "gancho": "«{titulo}» ya tiene video"
+  },
+  {
+   "id": "show",
+   "t": "Tengo una presentación",
+   "d": "Un concierto o showcase donde la vas a tocar.",
+   "etiqueta": "En vivo",
+   "gancho": "Vamos a tocar «{titulo}» en vivo: {detalle}"
+  },
+  {
+   "id": "aniversario",
+   "t": "Aniversario de la canción",
+   "d": "Se cumple un año (o más) de su estreno.",
+   "etiqueta": "{anios} de «{titulo}»",
+   "gancho": "Hoy se cumplen {anios} de «{titulo}»"
+  },
+  {
+   "id": "tendencia",
+   "t": "Está creciendo en redes",
+   "d": "La gente la empieza a usar en reels o TikTok y quiero aprovecharlo.",
+   "etiqueta": "Úsala en tus videos",
+   "gancho": "«{titulo}» se está moviendo en redes y quiero que la escuches completa"
+  },
+  {
+   "id": "previa",
+   "t": "Calentar mi próximo lanzamiento",
+   "d": "Reactivarla para que mi público llegue con ganas a lo que viene.",
+   "etiqueta": "Escúchala ya",
+   "gancho": "Antes de lo que viene, quiero que conozcas «{titulo}»"
+  }
+ ],
+ "prerequisitosCatalogo": [
+  {
+   "id": "cp1",
+   "t": "Tengo acceso a Spotify for Artists, YouTube Studio y las estadísticas de mis redes"
+  },
+  {
+   "id": "cp2",
+   "t": "Revisé que la canción tenga bien su portada, créditos y letra en las plataformas (la letra se manda desde tu distribuidora o servicios como Musixmatch)"
+  },
+  {
+   "id": "cp3",
+   "t": "La canción está disponible como sonido en Instagram y TikTok (búscala por su título en la biblioteca de música)"
+  },
+  {
+   "id": "cp4",
+   "t": "Tengo mi smart link con los links de cada plataforma (Más → Smart link)"
+  },
+  {
+   "id": "cp5",
+   "t": "Junté material visual: fotos, videos de la grabación, tomas en vivo o algo nuevo para mostrar"
+  },
+  {
+   "id": "cp6",
+   "t": "Si estreno una versión nueva, ya la subí a mi distribuidora con su propio ISRC y fecha de salida"
+  },
+  {
+   "id": "cp7",
+   "t": "Obra registrada en INDAUTOR y dada de alta en SACM (si eres socio), para cobrar lo que genere esta campaña"
+  }
+ ],
+ "planCatalogo": [
+  {
+   "d": 1,
+   "fase": "Preparar",
+   "tema": "Diagnóstico",
+   "tareas": [
+    {
+     "id": "z1a",
+     "tipo": "revision",
+     "titulo": "Revisa de dónde viene tu música hoy",
+     "detalle": "En Spotify for Artists mira las últimas 4 semanas de la canción: oyentes, reproducciones, guardados, de dónde vienen (tu perfil, playlists, búsqueda, radio del algoritmo) y en qué ciudades. Captura esos números en Campañas → Mis números: son tu punto de partida para medir la campaña."
+    },
+    {
+     "id": "z1b",
+     "tipo": "tarea",
+     "titulo": "Define tu momento y tu mensaje",
+     "detalle": "Una canción ya publicada necesita una razón para volver a hablar de ella. Escribe en una frase por qué la estás empujando ahora (tu motivo: {motivoTxt}) y úsala en todos tus textos. Si no hay novedad, la novedad eres tú contando algo nuevo de la canción."
+    }
+   ]
+  },
+  {
+   "d": 2,
+   "fase": "Preparar",
+   "tema": "Prepara la casa",
+   "tareas": [
+    {
+     "id": "z2a",
+     "tipo": "tarea",
+     "titulo": "Pon la canción al frente de tus perfiles",
+     "detalle": "En Spotify for Artists fíjala como Artist Pick y sube un Canvas (video vertical de 3 a 8 segundos en loop). Pon tu smart link en la bio de todas tus redes y fija en tu perfil un post de la canción. Si tu distribuidora te da acceso a herramientas promocionales de Spotify, revísalas, pero lee bien sus condiciones antes de activarlas.",
+     "smart": true
+    },
+    {
+     "id": "z2b",
+     "tipo": "tarea",
+     "titulo": "Crea tu playlist de artista",
+     "detalle": "Arma una playlist pública en Spotify con «{titulo}» en primer lugar, rodeada de canciones de artistas parecidos ({similares}). Ponle un nombre atractivo, una portada y compártela: es mejor destino para tus anuncios que la canción sola, porque la gente se queda escuchando."
+    }
+   ]
+  },
+  {
+   "d": 3,
+   "fase": "Relanzar",
+   "tema": "La historia detrás",
+   "tareas": [
+    {
+     "id": "z3a",
+     "tipo": "reel",
+     "titulo": "Cuenta la historia de la canción",
+     "detalle": "Video vertical de 20 a 30 segundos hablándole a la cámara (o con texto en pantalla) sobre cómo nació la canción y qué significa para ti, con un fragmento de fondo. La gente se engancha con la historia antes que con la canción.",
+     "copy": "Nunca les conté de dónde salió «{titulo}». {historiaCorta} Si no la conoces, hoy es buen día 🎧 {link} {hashtags}",
+     "crear": "clip",
+     "copys": [
+      "Hay canciones que te cuestan más que otras. Esta es una de ellas. «{titulo}», la historia completa en el video 👆 {hashtags}",
+      "¿Sabían que «{titulo}» empezó así? {historiaCorta} {hashtags}"
+     ],
+     "alt": [
+      {
+       "titulo": "Foto + texto largo",
+       "detalle": "Un carrusel con fotos de la época en que la escribiste o la grabaste, y un texto contando la historia.",
+       "copys": [
+        "Esta foto es de cuando nació «{titulo}». {historia} {link}"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "z3b",
+     "tipo": "story",
+     "titulo": "Pregúntale a tu público",
+     "detalle": "Story con un fragmento y la encuesta: ¿Ya conocías esta canción? Sí / No. A quienes digan que no, mándales el link por mensaje directo.",
+     "copy": "¿Ya conocían «{titulo}»? 👀 Les leo"
+    }
+   ]
+  },
+  {
+   "d": 4,
+   "fase": "Relanzar",
+   "tema": "Prueba de ganchos",
+   "tareas": [
+    {
+     "id": "z4a",
+     "tipo": "reel",
+     "titulo": "Graba 3 ganchos distintos",
+     "detalle": "Prepara tres videos cortos (7 a 12 segundos) con partes distintas de la canción: el coro, una frase fuerte de la letra y el momento instrumental o el inicio. Publica hoy el primero y los otros en los próximos días. En una semana sabrás cuál engancha más.",
+     "copy": "Dime la verdad: ¿esta parte o el coro? 🎧 «{titulo}» {hashtags}",
+     "crear": "clip",
+     "copys": [
+      "Esta frase de «{titulo}» la escribí pensando en alguien 🫠 {hashtags}",
+      "Si solo escuchas 10 segundos de «{titulo}», que sean estos. {hashtags}"
+     ]
+    },
+    {
+     "id": "z4b",
+     "tipo": "tarea",
+     "titulo": "Usa el sonido oficial, no el audio original",
+     "detalle": "Al publicar en Instagram y TikTok, agrega la canción desde la biblioteca de música en lugar de subir el video con audio. Así cada video suma a la página del sonido y la gente puede usarla en sus propios videos."
+    }
+   ]
+  },
+  {
+   "d": 5,
+   "fase": "Relanzar",
+   "tema": "Tu momento",
+   "tareas": [
+    {
+     "id": "z5i",
+     "tipo": "reel",
+     "titulo": "Versión íntima en el estudio",
+     "detalle": "Toca un fragmento de la canción de forma distinta: acústica, al piano o a capela, en el estudio o en tu cuarto. Muestra que la canción sigue viva.",
+     "copy": "«{titulo}» como nunca la habían escuchado. ¿La quieren completa así? {hashtags}",
+     "crear": "clip",
+     "motivos": [
+      "impulso",
+      "previa",
+      "tendencia"
+     ],
+     "copys": [
+      "Así sonaba «{titulo}» antes de producirla 🎹 {hashtags}"
+     ]
+    },
+    {
+     "id": "z5v",
+     "tipo": "reel",
+     "titulo": "Presenta la nueva versión",
+     "detalle": "Video con el fragmento más distinto de la nueva versión ({detalle}) y, si puedes, una comparación rápida con la original.",
+     "copy": "Nueva versión de «{titulo}»: {detalle}. ¿Con cuál se quedan? 🎧 {link} {hashtags}",
+     "crear": "clip",
+     "motivos": [
+      "version"
+     ],
+     "copys": [
+      "Le dimos otra vida a «{titulo}» 🔁 {detalle}, ya en todas las plataformas: {link} {hashtags}"
+     ]
+    },
+    {
+     "id": "z5d",
+     "tipo": "post",
+     "titulo": "Estrena el video",
+     "detalle": "Publica el video completo en YouTube y un recorte vertical en tus redes con el link. Fija el post y avisa en stories con cuenta regresiva.",
+     "copy": "«{titulo}» ya tiene video 🎬 Velo completo en YouTube: {link} {hashtags}",
+     "crear": "clip",
+     "motivos": [
+      "video"
+     ],
+     "copys": [
+      "El video de «{titulo}» por fin está aquí 🎬 {link} {hashtags}"
+     ]
+    },
+    {
+     "id": "z5s",
+     "tipo": "post",
+     "titulo": "Anuncia el show con la canción",
+     "detalle": "Imagen o video con la fecha y el lugar ({detalle}), usando un fragmento de la canción. Invita a que se la aprendan para cantarla juntos.",
+     "copy": "Vamos a tocar «{titulo}» en vivo 🎤 {detalle}. ¡Apréndansela para cantarla juntos! {hashtags}",
+     "crear": "portada",
+     "motivos": [
+      "show"
+     ],
+     "copys": [
+      "{detalle} 🎤 Y sí, va a sonar «{titulo}». ¿Nos vemos? {hashtags}"
+     ]
+    },
+    {
+     "id": "z5a",
+     "tipo": "post",
+     "titulo": "Celebra el aniversario",
+     "detalle": "Post con la portada original y una foto de ese momento. Cuenta qué pasó desde que salió y agradece a quienes la escuchan.",
+     "copy": "Hoy se cumplen {anios} de «{titulo}» 🖤 Gracias por cada vez que la pusieron. Si no la conoces, este es el día: {link} {hashtags}",
+     "crear": "portada",
+     "motivos": [
+      "aniversario"
+     ],
+     "copys": [
+      "{anios} de «{titulo}». Cuántas cosas cambiaron desde entonces… Gracias por seguir aquí 🙏 {link} {hashtags}"
+     ]
+    },
+    {
+     "id": "z5t",
+     "tipo": "reel",
+     "titulo": "Crea tu propia tendencia",
+     "detalle": "Elige un movimiento, un gesto o una frase de la canción que la gente pueda repetir fácil, y grábate haciéndolo. Explica el reto en el texto e invita a usar el sonido.",
+     "copy": "Hagan esto con «{titulo}» y los comparto en mis stories 👇 {hashtags}",
+     "crear": "clip",
+     "motivos": [
+      "tendencia"
+     ],
+     "copys": [
+      "Reto «{titulo}»: usa el sonido, haz esto y etiquétame 🎧 {hashtags}"
+     ]
+    }
+   ]
+  },
+  {
+   "d": 6,
+   "fase": "Relanzar",
+   "tema": "Tus personas",
+   "tareas": [
+    {
+     "id": "z6a",
+     "tipo": "mensaje",
+     "titulo": "Escríbele a quien sí te escucha",
+     "detalle": "Manda el mensaje “Reencuentro” a 15 o 20 personas cercanas, uno por uno y con su nombre. Pídeles algo concreto: guardarla en su biblioteca o compartirla.",
+     "msg": "reencuentro"
+    }
+   ]
+  },
+  {
+   "d": 7,
+   "fase": "Medir",
+   "tema": "Primera medición",
+   "tareas": [
+    {
+     "id": "z7a",
+     "tipo": "revision",
+     "titulo": "¿Qué gancho funcionó?",
+     "detalle": "Compara los videos de esta semana: retención (cuántos lo vieron completo), compartidos y guardados. El ganador es el que vas a repetir y el que vas a usar en anuncios. Captura tus números en Campañas."
+    },
+    {
+     "id": "z7b",
+     "tipo": "ads",
+     "titulo": "Arma la campaña de prueba",
+     "detalle": "En Campañas está lista la campaña “Prueba de creativos”: tres anuncios con tus tres ganchos, mismo público y mismo presupuesto, para que Meta te diga cuál funciona mejor.",
+     "requiereAds": true
+    }
+   ]
+  },
+  {
+   "d": 8,
+   "fase": "Empujar",
+   "tema": "Playlists independientes",
+   "tareas": [
+    {
+     "id": "z8a",
+     "tipo": "mensaje",
+     "titulo": "Manda tu canción a curadores",
+     "detalle": "Spotify solo acepta pitch editorial de canciones que no han salido, pero los curadores independientes (SubmitHub, Groover y curadores que encuentras en Instagram) sí reciben canciones publicadas. Usa Más → Pitch para playlists y el mensaje para curadores. Nunca pagues por reproducciones garantizadas.",
+     "msg": "curadores",
+     "pitch": true
+    }
+   ]
+  },
+  {
+   "d": 9,
+   "fase": "Empujar",
+   "tema": "Creadores",
+   "tareas": [
+    {
+     "id": "z9a",
+     "tipo": "mensaje",
+     "titulo": "Invita a creadores a usar el sonido",
+     "detalle": "Busca de 5 a 10 creadores pequeños de tu ciudad o de tu género que hagan videos donde tu canción quede bien (baile, viajes, comedia, parejas). Mándales el mensaje “Creadores”. Ofrece compartir su video, no dinero por reproducciones.",
+     "msg": "creadores"
+    },
+    {
+     "id": "z9b",
+     "tipo": "reel",
+     "titulo": "Publica el segundo gancho",
+     "detalle": "El segundo de tus tres videos cortos, ahora con un texto en pantalla que provoque comentarios.",
+     "copy": "¿En qué momento de tu vida pondrías esta canción? 👇 «{titulo}» {hashtags}",
+     "crear": "clip",
+     "copys": [
+      "Esta canción va para alguien. Etiquétalo 👇 «{titulo}» {hashtags}"
+     ]
+    }
+   ]
+  },
+  {
+   "d": 10,
+   "fase": "Empujar",
+   "tema": "La letra",
+   "tareas": [
+    {
+     "id": "z10a",
+     "tipo": "reel",
+     "titulo": "Video con la frase más fuerte",
+     "detalle": "Un video donde aparezca escrita la mejor frase de la letra mientras suena esa parte. Las frases se comparten y se guardan.",
+     "copy": "De todas las líneas de «{titulo}», esta es la que más me pega 🖊️ {hashtags}",
+     "crear": "clip",
+     "copys": [
+      "“…” 🖊️ ¿Cuál es tu frase favorita de «{titulo}»? {hashtags}"
+     ]
+    }
+   ]
+  },
+  {
+   "d": 11,
+   "fase": "Empujar",
+   "tema": "Medios locales",
+   "tareas": [
+    {
+     "id": "z11a",
+     "tipo": "mensaje",
+     "titulo": "Ofrece una historia a medios",
+     "detalle": "Los medios no publican “canción vieja”, pero sí una historia: un aniversario, una nueva versión, un show o una canción que se volvió tendencia. Manda el mensaje “Medios” a 5 radios, blogs o programas locales con tu motivo como titular.",
+     "msg": "medios"
+    }
+   ]
+  },
+  {
+   "d": 12,
+   "fase": "Escalar",
+   "tema": "Escala lo que funciona",
+   "tareas": [
+    {
+     "id": "z12a",
+     "tipo": "story",
+     "titulo": "Comparte a quien la usa",
+     "detalle": "Repostea en stories los videos de quien haya usado la canción y agradéceles por su nombre. Eso invita a más gente a hacerlo.",
+     "smart": true,
+     "copy": "Gracias por usar «{titulo}» en sus videos 🙏 Los estoy viendo todos 👀"
+    },
+    {
+     "id": "z12b",
+     "tipo": "ads",
+     "titulo": "Pasa el presupuesto al ganador",
+     "detalle": "Apaga los anuncios de prueba que no funcionaron y activa la campaña “Escalar”, con el creativo ganador, enviando a tu smart link o a tu playlist. Agrega un público de quienes vieron al menos la mitad de tus videos.",
+     "requiereAds": true
+    }
+   ]
+  },
+  {
+   "d": 14,
+   "fase": "Escalar",
+   "tema": "En vivo",
+   "tareas": [
+    {
+     "id": "z14a",
+     "tipo": "reel",
+     "titulo": "Un fragmento en vivo",
+     "detalle": "Un video tocándola en vivo: un show, un ensayo o una sesión en el estudio. Lo en vivo genera confianza y hace que la gente quiera ir a verte.",
+     "copy": "Así suena «{titulo}» en vivo 🎤 {hashtags}",
+     "crear": "clip",
+     "copys": [
+      "Sin edición, sin trucos: «{titulo}» en vivo. {hashtags}"
+     ]
+    }
+   ]
+  },
+  {
+   "d": 15,
+   "fase": "Medir",
+   "tema": "Segunda medición",
+   "tareas": [
+    {
+     "id": "z15a",
+     "tipo": "revision",
+     "titulo": "Revisa guardados y fuentes",
+     "detalle": "En Spotify for Artists compara contra el día 1: ¿subieron los guardados y los oyentes? ¿Aparecen fuentes nuevas como radio, Descubrimiento semanal o playlists de oyentes? Si los guardados crecen, el algoritmo empieza a recomendarla. Captura tus números."
+    }
+   ]
+  },
+  {
+   "d": 16,
+   "fase": "Escalar",
+   "tema": "Colaboración",
+   "tareas": [
+    {
+     "id": "z16a",
+     "tipo": "tarea",
+     "titulo": "Propón una colaboración",
+     "detalle": "Invita a otro artista a un dueto en video, un remix o a cantarla juntos en vivo. Le presentas la canción a su público y le das a la tuya una razón nueva para circular. Para formalizarlo, usa el acuerdo de colaboración en Contratos."
+    }
+   ]
+  },
+  {
+   "d": 17,
+   "fase": "Escalar",
+   "tema": "Detrás de la producción",
+   "tareas": [
+    {
+     "id": "z17a",
+     "tipo": "reel",
+     "titulo": "Antes y después de la mezcla",
+     "detalle": "Video corto con la maqueta o una pista sola y luego la versión final. A la gente le encanta ver cómo se construye una canción. Etiqueta a tu estudio y a tu productor.",
+     "copy": "Así empezó «{titulo}»… y así terminó. Gracias {estudio} 🎛️ {hashtags}",
+     "crear": "clip",
+     "copys": [
+      "De la maqueta al máster: «{titulo}» 🎛️ Producida en {estudio}. {hashtags}"
+     ]
+    }
+   ]
+  },
+  {
+   "d": 18,
+   "fase": "Escalar",
+   "tema": "YouTube",
+   "tareas": [
+    {
+     "id": "z18a",
+     "tipo": "tarea",
+     "titulo": "Súbela a YouTube con letra",
+     "detalle": "Sube un video con letra o un visualizer (puedes hacerlo en Crear → Video, plantilla “Letra en pantalla”) y publica los videos cortos de esta campaña como Shorts. En YouTube la gente busca canciones con letra."
+    }
+   ]
+  },
+  {
+   "d": 19,
+   "fase": "Escalar",
+   "tema": "Gratitud",
+   "tareas": [
+    {
+     "id": "z19a",
+     "tipo": "mensaje",
+     "titulo": "Agradece",
+     "detalle": "Manda el mensaje de agradecimiento a quienes compartieron o usaron la canción. Cuidar a esas personas es lo que hace que la próxima campaña sea más fácil.",
+     "msg": "gracias"
+    }
+   ]
+  },
+  {
+   "d": 20,
+   "fase": "Escalar",
+   "tema": "Último empuje",
+   "tareas": [
+    {
+     "id": "z20a",
+     "tipo": "post",
+     "titulo": "Post de cierre",
+     "detalle": "Una imagen con tu mejor foto y una frase de la canción, invitando a guardarla para que no se pierda.",
+     "copy": "Si «{titulo}» te acompañó estas semanas, guárdala en tu biblioteca 🖤 Así no se pierde. {link} {hashtags}",
+     "crear": "portada",
+     "copys": [
+      "Gracias por darle otra oportunidad a «{titulo}» 🙏 {link} {hashtags}"
+     ]
+    },
+    {
+     "id": "z20b",
+     "tipo": "ads",
+     "titulo": "Cierra la campaña de anuncios",
+     "detalle": "Revisa el costo por clic y por resultado del creativo ganador. Si sigue barato, puedes extenderlo unos días; si no, apágalo y guarda los aprendizajes.",
+     "requiereAds": true
+    }
+   ]
+  },
+  {
+   "d": 21,
+   "fase": "Medir",
+   "tema": "Balance y siguiente paso",
+   "tareas": [
+    {
+     "id": "z21a",
+     "tipo": "revision",
+     "titulo": "Balance final",
+     "detalle": "Compara los números del día 1 con los de hoy: oyentes, guardados, seguidores y videos con tu sonido. Anota qué gancho, qué mensaje y qué anuncio funcionaron. Con eso arma tu siguiente lanzamiento o una nueva campaña para esta canción en ☰ Lanzamientos."
+    }
+   ]
+  }
+ ],
+ "mensajesCatalogo": [
+  {
+   "id": "reencuentro",
+   "titulo": "Reencuentro",
+   "canal": "WhatsApp / DM",
+   "cercano": "¡Hola, {nombre}! Te comparto «{titulo}», una canción mía que quiero que llegue a más gente. {gancho}. Si te late, guárdala en tu biblioteca o compártela con alguien que la disfrute 👉 {link}\n¡Gracias por el apoyo! 🙌",
+   "formal": "Hola {nombre}, quiero compartirte «{titulo}». {gancho}. Puedes escucharla aquí: {link}\nTe agradeceré mucho si la guardas o la compartes. Saludos, {artista}."
+  },
+  {
+   "id": "curadores",
+   "titulo": "Pitch a curadores de playlists",
+   "canal": "Correo / DM",
+   "asunto": "Para tu playlist: «{titulo}» – {artista}",
+   "cercano": "¡Hola, {nombre}! Sigo tu playlist y creo que «{titulo}» podría encajar bien ahí. Es {genero}, de {artista}, y la estoy impulsando ahora porque {ganchoMin}.\n{historiaCorta}\nLink: {link}\nSi no va con tu playlist, sin problema. ¡Gracias por escuchar!",
+   "formal": "Hola {nombre}, le comparto «{titulo}» de {artista} ({genero}) para su consideración en su playlist. {gancho}.\n{historiaCorta}\nEnlace: {link}\nGracias por su tiempo."
+  },
+  {
+   "id": "creadores",
+   "titulo": "Invitación a creadores",
+   "canal": "DM",
+   "cercano": "¡Hola, {nombre}! Me encantan tus videos 🙌 Soy {artista} y creo que mi canción «{titulo}» quedaría muy bien en lo que haces. Si un día la usas (está como sonido en Instagram y TikTok), avísame y lo comparto en mis redes. ¡Sin compromiso! 🎧",
+   "formal": "Hola {nombre}, soy {artista}. Me gusta mucho tu contenido y creo que mi canción «{titulo}» podría funcionar en tus videos. Está disponible como sonido en Instagram y TikTok. Si la usas, con gusto lo comparto en mis redes. Gracias."
+  },
+  {
+   "id": "medios",
+   "titulo": "Historia para medios y radio",
+   "canal": "Correo",
+   "asunto": "{artista}: {ganchoMin}",
+   "cercano": "Hola {nombre}:\n\nSoy {artista}, músico de {ciudad}. Te escribo porque {ganchoMin}.\n\n«{titulo}» salió el {publicada}. {historia}\n\nGénero: {genero}\nProducción y grabación: {estudio}\nEscúchala aquí: {link}\n\nCon gusto doy entrevista o una sesión en vivo si les interesa.\n\nGracias por tu tiempo,\n{artista}\n{contacto}",
+   "formal": "Estimado/a {nombre}:\n\nMe permito compartirle una noticia de {artista}: {ganchoMin}.\n\n«{titulo}» se publicó el {publicada}. {historia}\n\nFicha técnica\nGénero: {genero}\nProducción y grabación: {estudio}\nEnlace de escucha: {link}\n\nQuedo a sus órdenes para entrevistas o sesiones en vivo.\n\nAtentamente,\n{artista}\n{contacto}"
+  },
+  {
+   "id": "gracias",
+   "titulo": "Agradecimiento",
+   "canal": "WhatsApp / DM",
+   "cercano": "{nombre}, gracias por escuchar, compartir y usar «{titulo}» estas semanas. No sabes cuánto ayuda 🙏",
+   "formal": "{nombre}, muchas gracias por su apoyo con «{titulo}». Lo valoro mucho. Saludos, {artista}."
+  }
+ ],
+ "adsCatalogo": {
+  "prueba": {
+   "textos": [
+    "{gancho}. Escucha «{titulo}» de {artista} 🎧",
+    "¿Ya escuchaste «{titulo}»? {historiaCorta}",
+    "Si te gusta {genero}, esta canción es para ti: «{titulo}» 🎶",
+    "«{titulo}», de {artista}. Dale play y guárdala 🙌"
+   ],
+   "titulos": [
+    "Escucha «{titulo}»",
+    "{artista} – {titulo}",
+    "Dale play",
+    "{etiquetaCat}"
+   ]
+  },
+  "escala": {
+   "textos": [
+    "«{titulo}» ya está en todas las plataformas. Escúchala completa y guárdala en tu biblioteca 🎧",
+    "{gancho}. Escúchala aquí 👇",
+    "La canción que te faltaba en tu playlist: «{titulo}» de {artista}.",
+    "{historiaCorta} «{titulo}», disponible ya."
+   ],
+   "titulos": [
+    "Escúchala completa",
+    "{etiquetaCat}",
+    "{artista} – {titulo}",
+    "Guárdala ahora"
+   ]
+  }
+ }
+}

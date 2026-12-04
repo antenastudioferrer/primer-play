@@ -1,0 +1,50 @@
+{
+ "actualizado": "2026-12-03",
+ "nota": "Lo actualiza solo la tarea semanal de GitHub (scripts/actualizar_formatos.py). No lo edites a mano salvo emergencia.",
+ "formatos": {
+  "RPDA01": {
+   "nombre": "Solicitud de Registro de Obra (RPDA-01)",
+   "archivo": "formatos/RPDA01.pdf",
+   "fuente": "https://www.indautor.gob.mx/documentos/REGISTRO/formatos/RPDA01.pdf",
+   "sha256": "7b8a0f6c9275a0caf2110b791da863a64787e46a73c6865ed99bb5b29345a184",
+   "revisado": "2026-12-03",
+   "cambio": "2026-12-03",
+   "revisar": false,
+   "llena_app": true
+  },
+  "RPDA01A1": {
+   "nombre": "Hoja adjunta de coautores y titulares (RPDA-01-A1)",
+   "archivo": "formatos/RPDA01A1.pdf",
+   "fuente": "https://www.indautor.gob.mx/documentos/REGISTRO/formatos/RPDA01A1.pdf",
+   "sha256": "0965aaf10334eb36087361b5a27bbe82961655c7872cbe8cb84db8c3ba93d4f8",
+   "revisado": "2026-12-03",
+   "cambio": "2026-12-03",
+   "revisar": false,
+   "llena_app": true
+  },
+  "RPDA01A2": {
+   "nombre": "Hoja adjunta de obras (RPDA-01-A2)",
+   "archivo": null,
+   "fuente": "https://www.indautor.gob.mx/documentos/REGISTRO/formatos/RPDA01A2.pdf",
+   "sha256": null,
+   "revisado": null,
+   "cambio": null,
+   "revisar": false,
+   "llena_app": true,
+   "nota": "Mientras la tarea semanal no descargue el oficial, la app usa RPDA-01-A2.pdf (reproducción fiel con campos rellenables)."
+  },
+  "hapINDAUTOR": {
+   "nombre": "Hoja de ayuda para el pago (hapINDAUTOR-01-001)",
+   "archivo": null,
+   "fuente": "https://www.indautor.gob.mx/documentos/REGISTRO/hoja_de_ayuda/hapINDAUTOR-01-001.pdf",
+   "fuentes_alternas": [
+    "https://www.indautor.gob.mx/servicios/documentos_registro/hapINDAUTOR-01-001.pdf"
+   ],
+   "sha256": null,
+   "revisado": null,
+   "cambio": null,
+   "revisar": false,
+   "llena_app": false
+  }
+ }
+}
