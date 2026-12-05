@@ -4,7 +4,7 @@
 'use strict';
 
 /* ---------- Configuración ---------- */
-const APP_VERSION = '1.17';           // súbelo en cada entrega (también en index.html: app.js?v=…)
+const APP_VERSION = '1.17.1';           // súbelo en cada entrega (también en index.html: app.js?v=…)
 const CONFIG = {
   contenidoUrl: 'contenido.json',      // en tu hosting: el mismo archivo que actualizas cada semana
   secreto: 'PP-HRMPUYVBAZI8XPAV',           // cámbialo antes de vender y úsalo igual en generador-codigos.html
@@ -1093,7 +1093,7 @@ async function exportClip(p) {
   const stream = cv.captureStream(30); dest.stream.getAudioTracks().forEach(tr => stream.addTrack(tr));
   const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 5e6, audioBitsPerSecond: 192e3 });
   const partes = []; rec.ondataavailable = e => e.data.size && partes.push(e.data);
-  const estado = $('#clipEstado'); const btn = $('[data-act=clipExport]'); btn.disabled = true;
+  const estado = $('#clipEstado'); const btn = $('[data-act=clipExport]'); if (btn) btn.disabled = true;
   const listo = new Promise(r => rec.onstop = r);
   rec.start(250);
   const { an, t0 } = grafo(ac, [dest, ac.destination]);
@@ -1112,7 +1112,7 @@ async function exportClip(p) {
   if (CLIP.resultado) URL.revokeObjectURL(CLIP.resultado.url);
   CLIP.resultado = { blob, url: URL.createObjectURL(blob), ext, nombre: `${p.titulo} clip ${CLIP.dur}s.${ext}`.replace(/[^\w .-]/g, '') };
   if (estado) estado.innerHTML = ext === 'webm' ? '<span>Tu navegador grabó en WebM. Si Instagram no lo acepta, ábrelo en CapCut o en otra app de video y expórtalo como MP4.</span>' : '';
-  btn.disabled = false; $('#clipResultado').innerHTML = resultadoClipHTML();
+  if (btn) btn.disabled = false; const res = $('#clipResultado'); if (res) res.innerHTML = resultadoClipHTML();
   descargar(blob, CLIP.resultado.nombre);
 }
 
