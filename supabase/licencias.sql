@@ -80,7 +80,7 @@ group by g.id;
 
 -- ---------- Generar códigos (solo tú) ----------
 create or replace function nuevo_codigo(p_prefijo text) returns text
-language plpgsql volatile set search_path = public as $$
+language plpgsql volatile set search_path = public, extensions as $$   -- en Supabase, pgcrypto vive en el esquema extensions
 declare
   abc constant text := 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   b bytea; c text; i int;
