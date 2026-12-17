@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Primer Play · Licencias</title>
+<meta name="theme-color" content="#0e0e0e">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* Panel privado de licencias de Primer Play. Rojo = clientes de Antena Studio. Azul = instituciones. */
+:root{--bg:#0e0e0e;--card:#171717;--ink:#f5f5f3;--mute:#a3a3a0;--line:rgba(255,255,255,.12);--cli:#ff2348;--ins:#3d8bff;--ok:#32d583;--warn:#fdb022}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Archivo,system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:5;background:rgba(14,14,14,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:14px;min-height:62px}
+.logo{font-weight:900;font-variation-settings:"wdth" 120;letter-spacing:.02em;font-size:18px}
+.logo small{display:block;font-size:11px;color:var(--mute);font-weight:600;letter-spacing:.12em}
+.sp{flex:1}
+h1{font-variation-settings:"wdth" 118;font-weight:900;font-size:clamp(28px,6vw,40px);line-height:1.05;margin:26px 0 6px}
+h2{font-size:20px;margin:26px 0 10px}
+p{margin:6px 0}.mute{color:var(--mute)}.small{font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:700;cursor:pointer;white-space:nowrap;text-decoration:none}
+.btn:hover{background:rgba(255,255,255,.06)}.btn:disabled{opacity:.5;cursor:default}
+.btn.sm{height:32px;padding:0 11px;font-size:13px;border-radius:8px}
+.btn.cli{background:var(--cli);border-color:var(--cli);color:#fff}.btn.ins{background:var(--ins);border-color:var(--ins);color:#fff}
+input,select{height:42px;width:100%;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:#0b0b0b;color:var(--ink);font:inherit}
+input:focus,select:focus,.btn:focus-visible{outline:2px solid var(--ins);outline-offset:1px}
+label{display:block;font-size:13px;font-weight:700;color:var(--mute);margin:12px 0 4px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 4px}
+.tab{text-align:left;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.tab b{display:block;font-size:17px}.tab span{font-size:13px;color:var(--mute)}.tab .pref{color:#fff;font-size:12px}
+.tab.on.cli{border-color:var(--cli);background:color-mix(in srgb,var(--cli) 12%,var(--card))}
+.tab.on.ins{border-color:var(--ins);background:color-mix(in srgb,var(--ins) 12%,var(--card))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}.row>*{flex:1 1 180px}.row>.btn{flex:none}
+.pref{display:inline-block;font-weight:900;font-size:12px;letter-spacing:.06em;padding:2px 8px;border-radius:6px;color:#fff}
+.pref.cli{background:var(--cli)}.pref.ins{background:var(--ins)}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;border:1px solid var(--line)}
+.chip.activa{background:color-mix(in srgb,var(--ok) 18%,transparent);border-color:var(--ok);color:#a6f4c5}
+.chip.libre{color:var(--mute)}
+.chip.suspendida{background:color-mix(in srgb,var(--warn) 18%,transparent);border-color:var(--warn);color:#fedf89}
+.stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px}
+.stats div b{display:block;font-size:24px;font-weight:900;font-variation-settings:"wdth" 120;line-height:1.1}
+.stats div span{font-size:12px;color:var(--mute)}
+.grupos{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.grupo{cursor:pointer;text-align:left;color:inherit;font:inherit;width:100%}
+.grupo:hover{border-color:var(--ins)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;color:var(--mute);font-weight:700;padding:8px 8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;white-space:nowrap}
+.acc{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.nuevo{border:2px solid var(--cli);background:color-mix(in srgb,var(--cli) 10%,var(--card))}
+.nuevo .code{font-family:ui-monospace,monospace;font-size:26px;font-weight:800;letter-spacing:.04em}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;transition:transform .25s;z-index:20}
+.toast.on{transform:translateX(-50%)}
+.login{max-width:420px;margin:12vh auto;padding:0 18px}
+.err{color:#ff8a9b;min-height:1.4em;font-size:13px}
+.vacio{padding:26px;text-align:center;color:var(--mute)}
+.scroll{overflow-x:auto}
+@media (max-width:640px){ .hide-m{display:none} td,th{padding:8px 5px} }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script src="licencias-config.js"></script>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const $ = (s, r = document) => r.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const MES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const fecha = s => { if (!s) return ''; const d = new Date(String(s).length === 10 ? s + 'T12:00' : s); return `${d.getDate()} ${MES[d.getMonth()]} ${d.getFullYear()}`; };
+const mxn = n => '$' + Math.round(n || 0).toLocaleString('es-MX');
+const APP = new URL('./', location.href).href;
+const enlace = (codigo, nombre) => APP + '?c=' + encodeURIComponent(codigo) + (nombre ? '&n=' + encodeURIComponent(nombre) : '');
+function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2400); }
+async function copiar(t) { try { await navigator.clipboard.writeText(t); toast('Copiado'); } catch { prompt('Copia el texto:', t); } }
+function csv(nombre, filas) {
+  const txt = '\ufeff' + filas.map(f => f.map(x => `"${String(x ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/csv;charset=utf-8' })); a.download = nombre; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+const msgCliente = (l) => {
+  const n = (l.etiqueta || '').split(' ')[0];
+  return `Hola${n ? ' ' + n : ''}, aquí está tu acceso a Primer Play, la app para lanzar tu música.\n\nÁbrela en tu celular con este enlace: ${enlace(l.codigo, n)}\n\nTu código: ${l.codigo}\nAl activar escribe tu nombre y tu correo. La licencia es personal y queda amarrada a tu correo.\n\nAntena Studio`;
+};
+
+const cfg = window.PP_LIC || {};
+const app = $('#app');
+if (!cfg.url || !cfg.anon) {
+  app.innerHTML = `<div class="login"><h1>Falta configurar</h1><p class="mute">Pega la URL y la anon key de Supabase en <b>licencias-config.js</b>. Los pasos están en <b>LICENCIAS.md</b>.</p></div>`;
+  throw new Error('sin configuración');
+}
+const sb = createClient(cfg.url, cfg.anon);
+const U = { tab: 'cli', grupo: null, nuevo: null, buscar: '', grupos: [], lic: [] };
+
+/* ---------- Sesión ---------- */
+function vistaLogin(msg = '') {
+  app.innerHTML = `<div class="login">
+    <div class="logo">PRIMER PLAY<small>PANEL DE LICENCIAS</small></div>
+    <h1>Entrar</h1>
+    <form id="fLogin">
+      <label for="lc">Correo</label><input id="lc" type="email" autocomplete="username" required value="ferrer@antenastudio.com">
+      <label for="lp">Contraseña</label><input id="lp" type="password" autocomplete="current-password" required>
+      <p class="err" id="lerr">${esc(msg)}</p>
+      <button class="btn cli" style="width:100%">Entrar</button>
+    </form></div>`;
+  $('#fLogin').onsubmit = async e => {
+    e.preventDefault(); $('#lerr').textContent = 'Entrando…';
+    const { error } = await sb.auth.signInWithPassword({ email: $('#lc').value.trim(), password: $('#lp').value });
+    if (error) { $('#lerr').textContent = 'Correo o contraseña incorrectos.'; return; }
+    iniciar();
+  };
+}
+async function iniciar() {
+  const { data } = await sb.auth.getSession();
+  if (!data.session) return vistaLogin();
+  const { data: adm } = await sb.from('admins').select('correo');
+  if (!adm?.length) { await sb.auth.signOut(); return vistaLogin('Esta cuenta no tiene permiso de administrador.'); }
+  await cargar(); pintar();
+}
+
+/* ---------- Datos ---------- */
+async function cargar() {
+  const [g, l] = await Promise.all([
+    sb.from('resumen_grupos').select('*').order('creado', { ascending: false }),
+    sb.from('licencias').select('*').order('creado', { ascending: false }).limit(5000)
+  ]);
+  if (g.error || l.error) { toast('No se pudieron cargar los datos'); return; }
+  U.grupos = g.data; U.lic = l.data;
+}
+const grupoCli = () => U.grupos.find(g => g.tipo === 'cliente');
+const instituciones = () => U.grupos.filter(g => g.tipo === 'institucion');
+
+/* ---------- Pantalla ---------- */
+function pintar() {
+  const gc = grupoCli(), ins = instituciones();
+  const actIns = ins.reduce((a, g) => a + g.activas, 0);
+  app.innerHTML = `
+  <header><div class="wrap"><div class="logo">PRIMER PLAY<small>PANEL DE LICENCIAS</small></div><span class="sp"></span>
+    <button class="btn sm" data-a="recargar">Actualizar</button><button class="btn sm" data-a="salir">Salir</button></div></header>
+  <main class="wrap">
+    <div class="tabs">
+      <button class="tab cli ${U.tab === 'cli' ? 'on' : ''}" data-tab="cli"><span class="pref cli">PP</span><b>Clientes Antena Studio</b><span>${gc ? `${gc.activas} activas · ${gc.libres} sin activar` : ''}</span></button>
+      <button class="tab ins ${U.tab === 'ins' ? 'on' : ''}" data-tab="ins"><span class="pref ins">${esc(ins[0]?.prefijo || 'CAM')}</span><b>Instituciones</b><span>${ins.length} grupo${ins.length === 1 ? '' : 's'} · ${actIns} alumnos activos</span></button>
+    </div>
+    ${U.tab === 'cli' ? vistaClientes(gc) : U.grupo ? vistaGrupo(U.grupos.find(g => g.id === U.grupo)) : vistaInstituciones(ins)}
+  </main>`;
+  const b = $('#buscar'); if (b && U.enfocar) { b.focus(); b.setSelectionRange(b.value.length, b.value.length); U.enfocar = false; }
+}
+
+function filaLic(l, tipo) {
+  const quien = l.titular ? `${esc(l.titular)}<br><span class="small mute">${esc(l.correo)}</span>` : '<span class="mute">—</span>';
+  return `<tr>
+    ${tipo === 'cli' ? `<td><b>${esc(l.etiqueta || 'Sin nombre')}</b></td>` : ''}
+    <td class="code">${esc(l.codigo)}</td>
+    <td><span class="chip ${l.estado}">${l.estado === 'libre' ? 'sin activar' : l.estado}</span>${l.cambios_dispositivo ? `<br><span class="small mute">${l.cambios_dispositivo} cambio${l.cambios_dispositivo > 1 ? 's' : ''} de equipo</span>` : ''}</td>
+    <td>${quien}</td>
+    <td class="hide-m small mute">${l.canjeada ? fecha(l.canjeada) : ''}</td>
+    <td><div class="acc">
+      ${tipo === 'cli' ? `<button class="btn sm" data-a="msg" data-c="${esc(l.codigo)}">Copiar mensaje</button>` : `<button class="btn sm" data-a="link" data-c="${esc(l.codigo)}">Copiar enlace</button>`}
+      ${l.estado === 'suspendida' ? `<button class="btn sm" data-a="reactivar" data-c="${esc(l.codigo)}">Reactivar</button>` : `<button class="btn sm" data-a="suspender" data-c="${esc(l.codigo)}">Suspender</button>`}
+      ${l.estado !== 'libre' ? `<button class="btn sm" data-a="liberar" data-c="${esc(l.codigo)}">Liberar</button>` : ''}
+    </div></td></tr>`;
+}
+function tabla(lista, tipo) {
+  if (!lista.length) return `<div class="vacio">No hay licencias que coincidan.</div>`;
+  return `<div class="scroll"><table><thead><tr>${tipo === 'cli' ? '<th>Cliente</th>' : ''}<th>Código</th><th>Estado</th><th>${tipo === 'cli' ? 'Activó' : 'Alumno'}</th><th class="hide-m">Activada</th><th></th></tr></thead><tbody>${lista.map(l => filaLic(l, tipo)).join('')}</tbody></table></div>`;
+}
+const filtrar = lista => { const q = U.buscar.trim().toLowerCase(); return q ? lista.filter(l => [l.codigo, l.etiqueta, l.titular, l.correo].some(x => String(x || '').toLowerCase().includes(q))) : lista; };
+
+function vistaClientes(gc) {
+  if (!gc) return '<div class="vacio">Falta el grupo de clientes. Vuelve a correr licencias.sql.</div>';
+  const lista = U.lic.filter(l => l.grupo_id === gc.id);
+  const n = U.nuevo && lista.find(l => l.codigo === U.nuevo);
+  return `
+  <h1>Clientes Antena Studio</h1>
+  <p class="mute">Una licencia por cliente del estudio. Pago único, sin vencimiento. Códigos que empiezan con <span class="pref cli">PP</span>.</p>
+  <form class="card" id="fCli"><div class="row">
+    <div><label for="cliNombre">Nombre del cliente</label><input id="cliNombre" required placeholder="Ej. Isaías Olguín" autocomplete="off"></div>
+    <button class="btn cli">Crear licencia</button></div></form>
+  ${n ? `<div class="card nuevo"><p class="small mute">Licencia nueva para <b style="color:#fff">${esc(n.etiqueta)}</b></p><div class="code">${esc(n.codigo)}</div>
+    <div class="acc" style="justify-content:flex-start;margin-top:12px"><button class="btn cli" data-a="msg" data-c="${esc(n.codigo)}">Copiar mensaje</button>
+    <a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msgCliente(n))}">Enviar por WhatsApp</a></div></div>` : ''}
+  <div class="stats card"><div><b>${gc.generados}</b><span>licencias</span></div><div><b>${gc.activas}</b><span>activas</span></div><div><b>${gc.libres}</b><span>sin activar</span></div><div><b>${gc.suspendidas}</b><span>suspendidas</span></div></div>
+  <div class="row" style="margin-top:16px"><div><input id="buscar" placeholder="Buscar cliente, código o correo" value="${esc(U.buscar)}"></div></div>
+  ${tabla(filtrar(lista), 'cli')}`;
+}
+
+function vistaInstituciones(ins) {
+  return `
+  <h1>Instituciones</h1>
+  <p class="mute">Códigos exclusivos por escuela y por ciclo. Cada escuela tiene su prefijo, por ejemplo <span class="pref ins">CAM</span> para Colegio de Audio México. Se apagan solos en la fecha de vencimiento.</p>
+  <form class="card" id="fIns">
+    <h2 style="margin-top:0">Nuevo grupo</h2>
+    <div class="row">
+      <div style="flex:2 1 260px"><label for="iNombre">Institución</label><input id="iNombre" required placeholder="Colegio de Audio México" autocomplete="off"></div>
+      <div style="flex:0 1 110px"><label for="iPref">Prefijo</label><input id="iPref" required maxlength="4" pattern="[A-Za-z]{2,4}" placeholder="CAM" style="text-transform:uppercase"></div>
+    </div>
+    <div class="row">
+      <div><label for="iCiclo">Ciclo o generación</label><input id="iCiclo" placeholder="Enero–junio 2027"></div>
+      <div><label for="iVence">Vence el</label><input id="iVence" type="date" required></div>
+      <div><label for="iPrecio">Precio por alumno</label><input id="iPrecio" type="number" min="0" step="1" value="400"></div>
+      <div><label for="iCant">Códigos</label><input id="iCant" type="number" min="1" max="500" value="15" required></div>
+    </div>
+    <p class="err" id="iErr"></p>
+    <button class="btn ins">Crear grupo y códigos</button>
+  </form>
+  ${ins.length ? `<div class="grupos">${ins.map(g => `<button class="card grupo" data-grupo="${g.id}">
+    <span class="pref ins">${esc(g.prefijo)}</span> <b style="font-size:17px">${esc(g.nombre)}</b>
+    <p class="small mute">${esc(g.ciclo || '')}${g.vence ? ` · vence ${fecha(g.vence)}` : ''}${g.vence && new Date(g.vence + 'T23:59') < new Date() ? ' · <b style="color:#fedf89">vencido</b>' : ''}</p>
+    <div class="stats"><div><b>${g.generados}</b><span>códigos</span></div><div><b>${g.activas}</b><span>activos</span></div><div><b>${g.libres}</b><span>sin usar</span></div>${g.precio ? `<div><b>${mxn(g.canjeadas * g.precio)}</b><span>por cobrar</span></div>` : ''}</div>
+  </button>`).join('')}</div>` : '<div class="vacio">Todavía no hay instituciones.</div>'}`;
+}
+
+function vistaGrupo(g) {
+  if (!g) { U.grupo = null; return vistaInstituciones(instituciones()); }
+  const lista = U.lic.filter(l => l.grupo_id === g.id);
+  return `
+  <p style="margin-top:20px"><button class="btn sm" data-a="volver">← Instituciones</button></p>
+  <h1><span class="pref ins" style="font-size:16px;vertical-align:middle">${esc(g.prefijo)}</span> ${esc(g.nombre)}</h1>
+  <p class="mute">${esc(g.ciclo || '')}${g.vence ? ` · vence ${fecha(g.vence)}` : ' · sin vencimiento'}${g.precio ? ` · ${mxn(g.precio)} por alumno` : ''}</p>
+  <div class="stats card"><div><b>${g.generados}</b><span>códigos</span></div><div><b>${g.canjeadas}</b><span>activados (se cobran)</span></div><div><b>${g.activas}</b><span>activos hoy</span></div><div><b>${g.libres}</b><span>sin usar</span></div>${g.precio ? `<div><b>${mxn(g.canjeadas * g.precio)}</b><span>por cobrar</span></div>` : ''}</div>
+  <div class="acc" style="justify-content:flex-start">
+    <button class="btn ins" data-a="lista">Descargar lista para la escuela</button>
+    <button class="btn" data-a="reporte">Reporte de activados</button>
+    <button class="btn" data-a="mas">Agregar códigos</button>
+    <button class="btn" data-a="vence">Cambiar vencimiento</button>
+  </div>
+  <div class="row" style="margin-top:16px"><div><input id="buscar" placeholder="Buscar código, alumno o correo" value="${esc(U.buscar)}"></div></div>
+  ${tabla(filtrar(lista), 'ins')}`;
+}
+
+/* ---------- Acciones ---------- */
+const lic = c => U.lic.find(l => l.codigo === c);
+async function refrescar() { await cargar(); pintar(); }
+async function cambiar(codigo, campos, ok) {
+  const { error } = await sb.from('licencias').update(campos).eq('codigo', codigo);
+  if (error) { toast('No se pudo guardar'); return; } toast(ok); refrescar();
+}
+
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-tab],[data-a],[data-grupo]'); if (!t) return;
+  if (t.dataset.tab) { U.tab = t.dataset.tab; U.grupo = null; U.buscar = ''; U.nuevo = null; return pintar(); }
+  if (t.dataset.grupo) { U.grupo = t.dataset.grupo; U.buscar = ''; scrollTo(0, 0); return pintar(); }
+  const c = t.dataset.c, g = U.grupos.find(x => x.id === U.grupo);
+  switch (t.dataset.a) {
+    case 'salir': await sb.auth.signOut(); return vistaLogin();
+    case 'recargar': await refrescar(); return toast('Al día');
+    case 'volver': U.grupo = null; U.buscar = ''; return pintar();
+    case 'msg': return copiar(msgCliente(lic(c)));
+    case 'link': return copiar(enlace(c));
+    case 'suspender': if (confirm(`¿Suspender ${c}? La app se bloquea en ese dispositivo la próxima vez que se conecte.`)) cambiar(c, { estado: 'suspendida' }, 'Suspendida'); return;
+    case 'reactivar': { const l = lic(c); cambiar(c, { estado: l.correo ? 'activa' : 'libre' }, 'Reactivada'); return; }
+    case 'liberar': if (confirm(`¿Liberar ${c}? Se borra quién la usa y el código queda libre para darlo a otra persona. Quien lo tenía ya no podrá entrar.`)) cambiar(c, { estado: 'libre', titular: null, correo: null, sesion: null, dispositivo: null, canjeada: null, cambios_dispositivo: 0 }, 'Código liberado'); return;
+    case 'lista': {
+      const filas = U.lic.filter(l => l.grupo_id === g.id);
+      csv(`${g.prefijo} ${g.nombre} ${g.ciclo || ''} - codigos.csv`.replace(/\s+/g, ' ').trim(), [['Código', 'Enlace de activación', 'Estado', 'Alumno', 'Correo'], ...filas.map(l => [l.codigo, enlace(l.codigo), l.estado === 'libre' ? 'sin activar' : l.estado, l.titular, l.correo])]);
+      return;
+    }
+    case 'reporte': {
+      const filas = U.lic.filter(l => l.grupo_id === g.id && l.canjeada);
+      csv(`${g.prefijo} ${g.nombre} ${g.ciclo || ''} - activados.csv`.replace(/\s+/g, ' ').trim(), [['Código', 'Alumno', 'Correo', 'Activado el', 'Estado', 'Precio'], ...filas.map(l => [l.codigo, l.titular, l.correo, fecha(l.canjeada), l.estado, g.precio || '']), [], ['Total activados', filas.length, '', '', 'Total', g.precio ? filas.length * g.precio : '']]);
+      return;
+    }
+    case 'mas': {
+      const n = parseInt(prompt('¿Cuántos códigos más?', '5'), 10); if (!n || n < 1) return;
+      const { error } = await sb.rpc('crear_codigos', { p_grupo: g.id, p_cantidad: Math.min(n, 500) });
+      if (error) return toast('No se pudieron crear'); toast(`${n} códigos nuevos`); return refrescar();
+    }
+    case 'vence': {
+      const v = prompt('Nueva fecha de vencimiento (AAAA-MM-DD). Deja vacío para que no venza.', g.vence || ''); if (v === null) return;
+      if (v && !/^\d{4}-\d{2}-\d{2}$/.test(v.trim())) return toast('Usa el formato AAAA-MM-DD');
+      const { error } = await sb.from('grupos').update({ vence: v.trim() || null }).eq('id', g.id);
+      if (error) return toast('No se pudo guardar'); toast('Vencimiento actualizado'); return refrescar();
+    }
+  }
+});
+
+document.addEventListener('input', e => {
+  if (e.target.id === 'buscar') { U.buscar = e.target.value; clearTimeout(U.tb); U.tb = setTimeout(() => { U.enfocar = true; pintar(); }, 250); }
+  if (e.target.id === 'iNombre' && !$('#iPref').dataset.tocado) {
+    $('#iPref').value = e.target.value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/\s+/).filter(w => w.length > 2 || /^[A-Z]/.test(w)).filter(w => !/^(de|del|la|las|los|y)$/i.test(w)).map(w => w[0]).join('').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
+  }
+  if (e.target.id === 'iPref') { e.target.dataset.tocado = '1'; e.target.value = e.target.value.toUpperCase().replace(/[^A-Z]/g, ''); }
+});
+
+document.addEventListener('submit', async e => {
+  e.preventDefault(); const f = e.target, btn = f.querySelector('button'); 
+  if (f.id === 'fCli') {
+    const nombre = $('#cliNombre').value.trim(); if (!nombre) return;
+    btn.disabled = true;
+    const { data, error } = await sb.rpc('crear_codigos', { p_grupo: grupoCli().id, p_cantidad: 1, p_etiqueta: nombre });
+    btn.disabled = false;
+    if (error) return toast('No se pudo crear');
+    U.nuevo = data[0]; U.buscar = ''; return refrescar();
+  }
+  if (f.id === 'fIns') {
+    const pref = $('#iPref').value.trim().toUpperCase();
+    if (!/^[A-Z]{2,4}$/.test(pref) || pref.startsWith('AL')) { $('#iErr').textContent = 'El prefijo debe tener de 2 a 4 letras y no empezar con AL.'; return; }
+    if (pref === 'PP') { $('#iErr').textContent = 'PP está reservado para tus clientes del estudio.'; return; }
+    btn.disabled = true; $('#iErr').textContent = 'Creando…';
+    const { data: g, error } = await sb.from('grupos').insert({ tipo: 'institucion', nombre: $('#iNombre').value.trim(), prefijo: pref, ciclo: $('#iCiclo').value.trim() || null, vence: $('#iVence').value || null, precio: $('#iPrecio').value ? +$('#iPrecio').value : null }).select().single();
+    if (error) { btn.disabled = false; $('#iErr').textContent = 'No se pudo crear el grupo.'; return; }
+    const r = await sb.rpc('crear_codigos', { p_grupo: g.id, p_cantidad: Math.min(+$('#iCant').value || 1, 500) });
+    if (r.error) toast('Grupo creado, pero fallaron los códigos');
+    U.grupo = g.id; return refrescar();
+  }
+});
+
+sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') vistaLogin(); });
+iniciar();
+</script>
+</body>
+</html>

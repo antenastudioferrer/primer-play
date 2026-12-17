@@ -1,6 +1,6 @@
 /* Primer Play — funciona sin conexión después de la primera visita */
-const CACHE = 'primer-play-v17-1';
-const BASE = ['./', 'index.html', 'app.js?v=1.17.1', 'plantillas.js?v=1.17.1', 'contratos.js?v=1.17.1', 'contenido.json', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'pdf-lib.min.js', 'RPDA-01.pdf', 'RPDA-01-A1.pdf', 'RPDA-01-A2.pdf', 'formatos.json', 'l.html'];
+const CACHE = 'primer-play-v18-0';
+const BASE = ['./', 'index.html', 'app.js?v=1.18.0', 'plantillas.js?v=1.18.0', 'contratos.js?v=1.18.0', 'licencias-config.js?v=1.18.0', 'contenido.json', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'pdf-lib.min.js', 'RPDA-01.pdf', 'RPDA-01-A1.pdf', 'RPDA-01-A2.pdf', 'formatos.json', 'l.html'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE)).then(() => self.skipWaiting()));
@@ -11,6 +11,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET') return;
+  if (url.origin !== location.origin && url.host.endsWith('.supabase.co')) return;
   // El contenido siempre se busca primero en internet para recibir actualizaciones
   if (url.pathname.endsWith('version.json')) return;
   if (url.pathname.endsWith('contenido.json') || url.pathname.endsWith('formatos.json') || url.pathname.includes('/formatos/')) {

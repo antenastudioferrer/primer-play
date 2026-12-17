@@ -4,7 +4,7 @@
 'use strict';
 
 /* ---------- Configuración ---------- */
-const APP_VERSION = '1.17.1';           // súbelo en cada entrega (también en index.html: app.js?v=…)
+const APP_VERSION = '1.18.0';           // súbelo en cada entrega (también en index.html: app.js?v=…)
 const CONFIG = {
   contenidoUrl: 'contenido.json',      // en tu hosting: el mismo archivo que actualizas cada semana
   secreto: 'PP-HRMPUYVBAZI8XPAV',           // cámbialo antes de vender y úsalo igual en generador-codigos.html
@@ -57,11 +57,52 @@ function normalizarCodigo(c) {
   const x = String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   return /^AL[A-Z2-9]{10}$/.test(x) ? `AL-${x.slice(2, 6)}-${x.slice(6, 10)}-${x.slice(10)}` : String(c || '').trim().toUpperCase();
 }
-function codigoEnTexto(t) { const m = String(t || '').toUpperCase().match(/AL[\s-]?[A-Z2-9]{4}[\s-]?[A-Z2-9]{4}[\s-]?[A-Z2-9]{2}/); return m ? normalizarCodigo(m[0]) : ''; }
-function codigoValido(c) {
+function codigoEnTexto(t) {
+  const s = String(t || '').toUpperCase();
+  const m = s.match(/AL[\s-]?[A-Z2-9]{4}[\s-]?[A-Z2-9]{4}[\s-]?[A-Z2-9]{2}/); if (m && codigoValido(normalizarCodigo(m[0]))) return normalizarCodigo(m[0]);
+  const n = s.match(/\b[A-Z]{2,4}-[A-Z2-9]{4}-[A-Z2-9]{4}\b/); return n ? n[0] : (m ? normalizarCodigo(m[0]) : '');
+}
+function codigoValido(c) {   // códigos de siempre (AL-…): se validan sin internet
   const m = String(c).toUpperCase().replace(/\s/g, '').match(/^AL-([A-Z2-9]{4})-([A-Z2-9]{4})-([A-Z2-9]{2})$/);
   return !!m && checksum(m[1] + m[2]) === m[3];
 }
+
+/* ---------- Licencias en línea (PP-… clientes, CAM-… y otros prefijos: instituciones) ---------- */
+const LIC = {
+  url: (window.PP_LIC?.url || '').replace(/\/+$/, ''), anon: window.PP_LIC?.anon || '',
+  graciaDias: 7,                         // días que funciona sin internet desde la última verificación
+  cadaHoras: 6,                          // cada cuánto se vuelve a verificar con internet
+  formato(c) { const x = String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); const m = x.match(/^([A-Z]{2,4})([A-Z2-9]{4})([A-Z2-9]{4})$/); return m && !m[1].startsWith('AL') ? `${m[1]}-${m[2]}-${m[3]}` : ''; },
+  dispositivo() { let d = leerLS('primerPlay.dispositivo', ''); if (!d) { d = uid() + uid(); guardarLS('primerPlay.dispositivo', d); } return d; },
+  async rpc(fn, body) {
+    if (!LIC.url || !LIC.anon) throw new Error('sin_config');
+    const r = await fetch(`${LIC.url}/rest/v1/rpc/${fn}`, { method: 'POST', cache: 'no-store', headers: { apikey: LIC.anon, Authorization: 'Bearer ' + LIC.anon, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    if (!r.ok) throw new Error('red'); return r.json();
+  },
+  MOTIVOS: {
+    no_existe: 'Ese código no existe. Revísalo o pídelo a quien te lo dio.',
+    en_uso: 'Ese código ya está activado con otro correo. Cada licencia es para una sola persona.',
+    suspendida: 'Esta licencia está suspendida. Escríbele a Antena Studio para revisarla.',
+    vencida: 'Esta licencia ya venció. Pregunta en tu escuela o en Antena Studio cómo renovarla.',
+    liberada: 'Esta licencia se desactivó. Pide un código nuevo a tu escuela o a Antena Studio.',
+    otra_sesion: 'Tu licencia se abrió en otro dispositivo, así que aquí se cerró. Para usarla aquí, vuelve a activarla con tu mismo correo.',
+    limite_cambios: 'Esta licencia ya cambió de dispositivo varias veces. Escríbele a Antena Studio para liberarla.',
+    correo: 'Escribe un correo válido. Con él queda amarrada tu licencia.',
+    sin_config: 'La activación en línea todavía no está lista. Escríbele a Antena Studio.',
+    red: 'No hay conexión con el servidor de licencias. Revisa tu internet e inténtalo de nuevo.',
+    sin_internet: 'Hace más de 7 días que la app no se conecta. Conéctate a internet para verificar tu licencia.'
+  },
+  vencida() { return !!S.lic && Date.now() - (S.lic.ok || 0) > LIC.graciaDias * 864e5; },
+  async revisar(forzar) {
+    if (!S.lic || !navigator.onLine) return;
+    if (!forzar && Date.now() - (S.lic.ok || 0) < LIC.cadaHoras * 36e5) return;
+    let r; try { r = await LIC.rpc('verificar_licencia', { p_codigo: S.activado, p_sesion: S.lic.sesion }); } catch { return; }
+    if (r.ok) { Object.assign(S.lic, { ok: Date.now(), grupo: r.grupo, tipo: r.tipo, vence: r.vence }); S.avisoLic = ''; guardar(); if (forzar) render(); return; }
+    S.avisoLic = LIC.MOTIVOS[r.motivo] || LIC.MOTIVOS.no_existe;
+    S.licAnterior = { codigo: S.activado, correo: S.lic.correo, titular: S.lic.titular };
+    S.activado = null; S.lic = null; guardar(); render();   // tus lanzamientos se quedan guardados en el dispositivo
+  }
+};
 
 /* ---------- Contenido (actualizable) ---------- */
 async function cargarContenido(forzar) {
@@ -166,6 +207,7 @@ const IC = {
 function render() {
   const app = $('#app');
   if (!S.activado) { app.innerHTML = vistaActivacion(); return; }
+  if (LIC.vencida()) { app.innerHTML = vistaSinVerificar(); return; }
   if (!C) { app.innerHTML = '<div class="gate"><p>Cargando contenido…</p></div>'; return; }
   const p = P();
   if (!p) { app.innerHTML = vistaBienvenida(); return; }
@@ -191,8 +233,19 @@ const CONFIANZA = `<ul class="confianza">
   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg><span><b style="color:#fff">Al día con la industria.</b> Formatos oficiales de INDAUTOR y recomendaciones que se actualizan cada semana.</span></li>
   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg><span><b style="color:#fff">Tú tienes el control.</b> Nada se publica ni se cobra solo: todo queda listo para que tú lo revises.</span></li></ul>`;
 const LEGAL = `<p class="legal">© ${new Date().getFullYear()} Primer Play · Antena Studio · By Ferrer Leon. Todos los derechos reservados. Software, textos, plantillas y contratos protegidos por la Ley Federal del Derecho de Autor. Prohibida su copia, distribución o reventa sin autorización por escrito.</p>`;
-const INVITA = (() => { try { const q = new URLSearchParams(location.search); const c = normalizarCodigo(q.get('c') || ''); return { c: codigoValido(c) ? c : '', n: (q.get('n') || '').replace(/[<>]/g, '').trim().slice(0, 40) }; } catch { return { c: '', n: '' }; } })();
+const INVITA = (() => { try { const q = new URLSearchParams(location.search); const c = normalizarCodigo(q.get('c') || ''); return { c: codigoValido(c) ? c : LIC.formato(c), n: (q.get('n') || '').replace(/[<>]/g, '').trim().slice(0, 40) }; } catch { return { c: '', n: '' }; } })();
+function vistaSinVerificar() {
+  return `<div class="gatebg"><div class="gate">
+    <div class="eyebrow"><span class="onair"></span>PRIMER PLAY · LICENCIA</div>
+    <h1 style="font-size:clamp(34px,9vw,52px)">Conéctate para seguir</h1>
+    <p style="font-size:18px;color:#d0d5dd">${esc(LIC.MOTIVOS.sin_internet)} Tus lanzamientos siguen guardados aquí.</p>
+    <p class="acciones"><button class="btn pri" data-act="verificarLic">Verificar ahora</button></p>
+    <p id="actErr" class="small" style="color:#ff8a9b;min-height:1.4em"></p>${LEGAL}
+  </div></div>`;
+}
 function vistaActivacion() {
+  const prev = S.licAnterior || {};
+  const cod = INVITA.c || prev.codigo || '';
   return `<div class="gatebg"><div class="gate">
     <div class="pplogo" aria-label="Primer Play"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a45"/><stop offset=".55" stop-color="#ff2348"/><stop offset="1" stop-color="#c2185b"/></linearGradient></defs><rect x="8.00" y="6.80" width="3.29" height="34.40" rx="1.64" fill="url(#pg)"/><rect x="13.67" y="9.56" width="3.29" height="28.88" rx="1.64" fill="url(#pg)"/><rect x="19.33" y="12.32" width="3.29" height="23.36" rx="1.64" fill="url(#pg)"/><rect x="25.00" y="15.08" width="3.29" height="17.84" rx="1.64" fill="url(#pg)"/><rect x="30.67" y="17.84" width="3.29" height="12.32" rx="1.64" fill="url(#pg)"/><rect x="36.33" y="20.60" width="3.29" height="6.80" rx="1.64" fill="url(#pg)"/></svg><span><small>PRIMER</small>PLAY</span></div>
     <div class="eyebrow"><span class="onair"></span>ANTENA STUDIO · LA APP PARA LANZAR TU MÚSICA</div>
@@ -201,8 +254,13 @@ function vistaActivacion() {
     ${CONFIANZA}
     <form id="fAct" style="margin-top:22px">
       <label for="codigo">Código de activación <span class="h" style="color:#98a2b3">(viene con tu paquete)</span></label>
-      <div class="row" style="gap:8px;flex-wrap:nowrap"><input id="codigo" autocomplete="off" autocapitalize="characters" placeholder="AL-XXXX-XXXX-XX" required value="${esc(INVITA.c)}" style="flex:1;min-width:0">${navigator.clipboard?.readText ? '<button type="button" class="btn" data-act="pegarCodigo" style="flex:none">Pegar</button>' : ''}</div>
-      ${INVITA.c ? '<p class="small" style="color:#a6f4c5;margin:6px 0 0">Tu código ya está escrito. Solo toca Activar.</p>' : ''}
+      ${S.avisoLic ? `<p class="small" style="color:#ffd27a;margin:0 0 10px">${esc(S.avisoLic)}</p>` : ''}
+      <div class="row" style="gap:8px;flex-wrap:nowrap"><input id="codigo" autocomplete="off" autocapitalize="characters" placeholder="PP-XXXX-XXXX" required value="${esc(cod)}" style="flex:1;min-width:0">${navigator.clipboard?.readText ? '<button type="button" class="btn" data-act="pegarCodigo" style="flex:none">Pegar</button>' : ''}</div>
+      ${INVITA.c ? '<p class="small" style="color:#a6f4c5;margin:6px 0 0">Tu código ya está escrito. Completa tus datos y toca Activar.</p>' : ''}
+      <div id="licDatos"${/^AL/.test(cod) ? ' hidden' : ''}>
+        <label for="licNombre">Tu nombre</label><input id="licNombre" autocomplete="name" value="${esc(prev.titular || INVITA.n)}">
+        <label for="licCorreo">Tu correo <span class="h" style="color:#98a2b3">(tu licencia queda amarrada a él)</span></label><input id="licCorreo" type="email" autocomplete="email" inputmode="email" value="${esc(prev.correo || '')}">
+      </div>
       <p id="actErr" class="small" style="color:#ff8a9b;min-height:1.4em"></p>
       <button class="btn pri" style="width:100%">Activar</button>
     </form>
@@ -1565,7 +1623,7 @@ function vistaAjustes(p) {
   <button class="btn sm pri" data-act="actualizar">Buscar actualización</button></div>
   <div class="card"><h3>Respaldo</h3><p class="small">Tus datos viven solo en este dispositivo. Guarda un respaldo para pasarlos a otro celular o computadora.</p>
   <div class="row"><button class="btn sm" data-act="exportar">Guardar respaldo</button><button class="btn sm" data-act="importar">Restaurar respaldo</button></div></div>
-  <p class="small mute">Primer Play ${esc(APP_VERSION)} · By Ferrer Leon · Antena Studio<br>Licencia activada: ${esc(S.activado)}</p>`;
+  <p class="small mute">Primer Play ${esc(APP_VERSION)} · By Ferrer Leon · Antena Studio<br>Licencia activada: ${esc(S.activado)}${S.lic ? ` · ${esc(S.lic.grupo || '')}${S.lic.vence ? ' · vigente hasta ' + esc(fechaLarga(parseDia(S.lic.vence))) + ' ' + esc(String(S.lic.vence).slice(0, 4)) : ''}` : ''}</p>`;
 }
 
 
@@ -2308,7 +2366,8 @@ document.addEventListener('click', async e => {
       break;
     }
     case 'borrar': confirmar(`¿Borrar el lanzamiento “${p.titulo}” de este dispositivo?`, 'Borrar', () => { S.proyectos = S.proyectos.filter(x => x.id !== p.id); S.actual = S.proyectos[0]?.id || null; guardar(); UI.vista = 'plan'; render(); }); break;
-    case 'pegarCodigo': { try { const c = codigoEnTexto(await navigator.clipboard.readText()); if (c) { $('#codigo').value = c; $('#actErr').textContent = ''; } else $('#actErr').textContent = 'No encontré un código en lo que copiaste.'; } catch { $('#actErr').textContent = 'Tu navegador no dejó pegar. Escríbelo a mano.'; } break; }
+    case 'verificarLic': { const e2 = $('#actErr'); if (e2) e2.textContent = 'Verificando…'; await LIC.revisar(true); if (S.activado && LIC.vencida() && e2) e2.textContent = LIC.MOTIVOS.red; break; }
+    case 'pegarCodigo': { try { const c = codigoEnTexto(await navigator.clipboard.readText()); if (c) { $('#codigo').value = c; $('#actErr').textContent = ''; const d = $('#licDatos'); if (d) d.hidden = c.startsWith('AL'); } else $('#actErr').textContent = 'No encontré un código en lo que copiaste.'; } catch { $('#actErr').textContent = 'Tu navegador no dejó pegar. Escríbelo a mano.'; } break; }
     case 'actualizar': {
       toast('Buscando…'); { const v = await versionServidor(); if (v && v !== APP_VERSION) { forzarActualizacion(); break; } } const r = await cargarContenido(true);
       const man = await manifiestoFormatos();
@@ -2360,6 +2419,7 @@ document.addEventListener('change', e => {
   }
 });
 document.addEventListener('input', e => {
+  if (e.target.id === 'codigo') { const d = $('#licDatos'); if (d) d.hidden = /^\s*AL/i.test(e.target.value); }
   const ta = e.target; if (ta.dataset?.pitchedit) { const p = P(); pitchDe(p).edit[ta.dataset.pitchedit] = ta.value; guardar();
     const n = ta.dataset.unidad === 'pal' ? ta.value.trim().split(/\s+/).filter(Boolean).length : ta.value.length, mx = +ta.dataset.max; const c = $('#cnt_' + ta.dataset.pitchedit);
     if (c) { c.textContent = `${n}${mx ? ' / ' + mx : ''} ${ta.dataset.unidad === 'pal' ? 'palabras' : 'caracteres'}`; c.className = 'tag ' + (mx && n > mx ? 'red' : 'line'); } return; } if (e.target.id === 'msgNombre') { UI.nombreMsg = e.target.value; clearTimeout(UI.tm); UI.tm = setTimeout(() => { const pos = e.target.selectionStart; render(); const el = $('#msgNombre'); el.focus(); el.setSelectionRange(pos, pos); }, 400); } });
@@ -2367,8 +2427,18 @@ document.addEventListener('submit', async e => {
   e.preventDefault(); const f = e.target;
   if (f.id === 'fAct') {
     const c = normalizarCodigo($('#codigo').value);
-    if (!codigoValido(c)) { $('#actErr').textContent = 'Ese código no es válido. Revísalo o pídelo a tu estudio.'; return; }
-    S.activado = c; guardar(); render(); return;
+    if (codigoValido(c)) { S.activado = c; S.lic = null; S.avisoLic = ''; S.licAnterior = null; guardar(); render(); return; }
+    const cl = LIC.formato(c), err = $('#actErr');
+    if (!cl) { err.textContent = 'Ese código no es válido. Revísalo o pídelo a tu estudio.'; return; }
+    const titular = $('#licNombre').value.trim(), correo = $('#licCorreo').value.trim();
+    if (!titular) { err.textContent = 'Escribe tu nombre.'; $('#licNombre').focus(); return; }
+    const btn = f.querySelector('button.pri'); btn.disabled = true; btn.textContent = 'Activando…'; err.textContent = '';
+    let r; try { r = await LIC.rpc('canjear_codigo', { p_codigo: cl, p_titular: titular, p_correo: correo, p_dispositivo: LIC.dispositivo() }); }
+    catch (x) { r = { ok: false, motivo: x.message === 'sin_config' ? 'sin_config' : 'red' }; }
+    btn.disabled = false; btn.textContent = 'Activar';
+    if (!r.ok) { err.textContent = LIC.MOTIVOS[r.motivo] || LIC.MOTIVOS.no_existe; return; }
+    S.activado = cl; S.lic = { sesion: r.sesion, ok: Date.now(), tipo: r.tipo, grupo: r.grupo, vence: r.vence, correo: correo.toLowerCase(), titular };
+    S.avisoLic = ''; S.licAnterior = null; guardar(); render(); toast('Licencia activada'); return;
   }
   if (f.id === 'fProy') {
     const existente = P() && $('#fProy h2').textContent.startsWith('Datos') ? P() : null;
@@ -2421,5 +2491,8 @@ window.__antena = { CLIP, POR, ED, PL, frameDoc, dibujarDoc, docDe, version: () 
   render();
   if ('serviceWorker' in navigator && location.protocol === 'https:') { try { await navigator.serviceWorker.register('sw.js'); } catch {} }
   revisarVersion();
+  LIC.revisar(true);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') LIC.revisar(false); });
+  addEventListener('online', () => LIC.revisar(LIC.vencida()));
 })();
 }
