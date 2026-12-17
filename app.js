@@ -4,7 +4,7 @@
 'use strict';
 
 /* ---------- Configuración ---------- */
-const APP_VERSION = '1.18.2';           // súbelo en cada entrega (también en index.html: app.js?v=…)
+const APP_VERSION = '1.18.3';           // súbelo en cada entrega (también en index.html: app.js?v=…)
 const CONFIG = {
   contenidoUrl: 'contenido.json',      // en tu hosting: el mismo archivo que actualizas cada semana
   secreto: 'PP-HRMPUYVBAZI8XPAV',           // cámbialo antes de vender y úsalo igual en generador-codigos.html
