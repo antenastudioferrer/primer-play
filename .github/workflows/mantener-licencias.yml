@@ -1,0 +1,36 @@
+name: Mantener activo el servidor de licencias
+
+# Supabase pausa los proyectos gratuitos con poca actividad en una semana.
+# Esta tarea hace una consulta a la base de licencias cada 3 días para que eso no pase.
+# Si la consulta falla, GitHub te manda un correo y abre un aviso en el repo.
+
+on:
+  schedule:
+    - cron: '43 14 */3 * *'   # cada 3 días, 8:43 a. m. hora del centro de México
+  workflow_dispatch:           # botón "Run workflow" para probarla cuando quieras
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  consultar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Consultar la base de licencias
+        run: |
+          URL=$(grep -oE "https://[a-z0-9]+\.supabase\.co" licencias-config.js | head -1)
+          KEY=$(grep -oE "sb_publishable_[A-Za-z0-9_-]+|eyJ[A-Za-z0-9._-]+" licencias-config.js | head -1)
+          for i in 1 2 3; do
+            R=$(curl -sS --max-time 30 -X POST "$URL/rest/v1/rpc/verificar_licencia" \
+              -H "apikey: $KEY" -H "Content-Type: application/json" \
+              -d '{"p_codigo":"PP-MANT-ENER","p_sesion":null}') && echo "$R" | grep -q '"motivo"' && { echo "OK: $R"; exit 0; }
+            echo "Intento $i falló: $R"; sleep 20
+          done
+          exit 1
+      - name: Avisar si el servidor no responde
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create --title "El servidor de licencias no respondió ($(date +%F))" --body "La consulta automática a Supabase falló 3 veces. Entra a supabase.com y revisa si el proyecto está pausado (botón Resume project)."
