@@ -4,7 +4,7 @@
 'use strict';
 
 /* ---------- Configuración ---------- */
-const APP_VERSION = '1.18.0';           // súbelo en cada entrega (también en index.html: app.js?v=…)
+const APP_VERSION = '1.18.1';           // súbelo en cada entrega (también en index.html: app.js?v=…)
 const CONFIG = {
   contenidoUrl: 'contenido.json',      // en tu hosting: el mismo archivo que actualizas cada semana
   secreto: 'PP-HRMPUYVBAZI8XPAV',           // cámbialo antes de vender y úsalo igual en generador-codigos.html
@@ -70,7 +70,7 @@ function codigoValido(c) {   // códigos de siempre (AL-…): se validan sin int
 /* ---------- Licencias en línea (PP-… clientes, CAM-… y otros prefijos: instituciones) ---------- */
 const LIC = {
   url: (window.PP_LIC?.url || '').replace(/\/+$/, ''), anon: window.PP_LIC?.anon || '',
-  graciaDias: 7,                         // días que funciona sin internet desde la última verificación
+  graciaDias: 15,                         // días que funciona sin internet desde la última verificación
   cadaHoras: 6,                          // cada cuánto se vuelve a verificar con internet
   formato(c) { const x = String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); const m = x.match(/^([A-Z]{2,4})([A-Z2-9]{4})([A-Z2-9]{4})$/); return m && !m[1].startsWith('AL') ? `${m[1]}-${m[2]}-${m[3]}` : ''; },
   dispositivo() { let d = leerLS('primerPlay.dispositivo', ''); if (!d) { d = uid() + uid(); guardarLS('primerPlay.dispositivo', d); } return d; },
@@ -90,7 +90,7 @@ const LIC = {
     correo: 'Escribe un correo válido. Con él queda amarrada tu licencia.',
     sin_config: 'La activación en línea todavía no está lista. Escríbele a Antena Studio.',
     red: 'No hay conexión con el servidor de licencias. Revisa tu internet e inténtalo de nuevo.',
-    sin_internet: 'Hace más de 7 días que la app no se conecta. Conéctate a internet para verificar tu licencia.'
+    sin_internet: 'Hace más de 15 días que la app no se conecta. Conéctate a internet para verificar tu licencia.'
   },
   vencida() { return !!S.lic && Date.now() - (S.lic.ok || 0) > LIC.graciaDias * 864e5; },
   async revisar(forzar) {

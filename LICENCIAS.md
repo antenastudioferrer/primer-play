@@ -10,7 +10,7 @@ Hay dos tipos de licencia y se distinguen por cómo empieza el código:
 
 Cada licencia es para **una persona**: queda amarrada al correo con que se activa. Si la misma persona la abre en otro equipo, el anterior se cierra solo. Si alguien más intenta usar el código con otro correo, la app no lo deja.
 
-La app revisa la licencia cada vez que se abre con internet. Sin conexión aguanta 7 días; después pide conectarse.
+La app revisa la licencia cada vez que se abre con internet. Sin conexión aguanta 15 días; después pide conectarse.
 
 ## Instalación (una sola vez, ~10 minutos)
 

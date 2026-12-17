@@ -1,6 +1,6 @@
 /* Primer Play — funciona sin conexión después de la primera visita */
-const CACHE = 'primer-play-v18-0';
-const BASE = ['./', 'index.html', 'app.js?v=1.18.0', 'plantillas.js?v=1.18.0', 'contratos.js?v=1.18.0', 'licencias-config.js?v=1.18.0', 'contenido.json', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'pdf-lib.min.js', 'RPDA-01.pdf', 'RPDA-01-A1.pdf', 'RPDA-01-A2.pdf', 'formatos.json', 'l.html'];
+const CACHE = 'primer-play-v18-1';
+const BASE = ['./', 'index.html', 'app.js?v=1.18.1', 'plantillas.js?v=1.18.1', 'contratos.js?v=1.18.1', 'licencias-config.js?v=1.18.1', 'contenido.json', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'pdf-lib.min.js', 'RPDA-01.pdf', 'RPDA-01-A1.pdf', 'RPDA-01-A2.pdf', 'formatos.json', 'l.html'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE)).then(() => self.skipWaiting()));
