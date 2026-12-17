@@ -76,7 +76,7 @@ const LIC = {
   dispositivo() { let d = leerLS('primerPlay.dispositivo', ''); if (!d) { d = uid() + uid(); guardarLS('primerPlay.dispositivo', d); } return d; },
   async rpc(fn, body) {
     if (!LIC.url || !LIC.anon) throw new Error('sin_config');
-    const r = await fetch(`${LIC.url}/rest/v1/rpc/${fn}`, { method: 'POST', cache: 'no-store', headers: { apikey: LIC.anon, Authorization: 'Bearer ' + LIC.anon, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const r = await fetch(`${LIC.url}/rest/v1/rpc/${fn}`, { method: 'POST', cache: 'no-store', headers: { apikey: LIC.anon, 'Content-Type': 'application/json', ...(LIC.anon.startsWith('eyJ') ? { Authorization: 'Bearer ' + LIC.anon } : {}) }, body: JSON.stringify(body) });
     if (!r.ok) throw new Error('red'); return r.json();
   },
   MOTIVOS: {
