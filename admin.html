@@ -240,7 +240,7 @@ function filaLic(l, tipo) {
   return `<tr>
     ${tipo === 'cli' ? `<td><b>${esc(partes(l).nombre || 'Sin nombre')}</b>${partes(l).cancion ? `<br><span class="small mute">«${esc(partes(l).cancion)}»</span>` : ''}</td>` : ''}
     <td class="code">${esc(l.codigo)}</td>
-    <td><span class="chip ${l.estado}">${l.estado === 'libre' ? 'sin activar' : l.estado}</span>${l.cambios_dispositivo ? `<br><span class="small mute">${l.cambios_dispositivo} cambio${l.cambios_dispositivo > 1 ? 's' : ''} de equipo</span>` : ''}</td>
+    <td><span class="chip ${l.estado}">${l.estado === 'libre' ? 'sin activar' : l.estado}</span>${l.estado === 'activa' ? `<br><span class="small mute">${l.sesion2 ? 2 : 1} de 2 equipos</span>` : ''}${l.cambios_dispositivo ? `<br><span class="small mute">${l.cambios_dispositivo} cambio${l.cambios_dispositivo > 1 ? 's' : ''} de equipo</span>` : ''}</td>
     <td>${quien}</td>
     <td class="hide-m small mute">${l.canjeada ? fecha(l.canjeada) : ''}</td>
     <td><div class="acc">
@@ -357,7 +357,7 @@ document.addEventListener('click', async e => {
     case 'link': return copiar(enlace(c));
     case 'suspender': if (confirm(`¿Suspender ${c}? La app se bloquea en ese dispositivo la próxima vez que se conecte.`)) cambiar(c, { estado: 'suspendida' }, 'Suspendida'); return;
     case 'reactivar': { const l = lic(c); cambiar(c, { estado: l.correo ? 'activa' : 'libre' }, 'Reactivada'); return; }
-    case 'liberar': if (confirm(`¿Liberar ${c}? Se borra quién la usa y el código queda libre para darlo a otra persona. Quien lo tenía ya no podrá entrar.`)) cambiar(c, { estado: 'libre', titular: null, correo: null, sesion: null, dispositivo: null, canjeada: null, cambios_dispositivo: 0 }, 'Código liberado'); return;
+    case 'liberar': if (confirm(`¿Liberar ${c}? Se borra quién la usa y el código queda libre para darlo a otra persona. Quien lo tenía ya no podrá entrar en ninguno de sus equipos.`)) cambiar(c, { estado: 'libre', titular: null, correo: null, sesion: null, dispositivo: null, uso1: null, sesion2: null, dispositivo2: null, uso2: null, canjeada: null, cambios_dispositivo: 0 }, 'Código liberado'); return;
     case 'lista': {
       const filas = U.lic.filter(l => l.grupo_id === g.id);
       csv(`${g.prefijo} ${g.nombre} ${g.ciclo || ''} - codigos.csv`.replace(/\s+/g, ' ').trim(), [['Código', 'Enlace de activación', 'Estado', 'Alumno', 'Correo'], ...filas.map(l => [l.codigo, enlace(l.codigo), l.estado === 'libre' ? 'sin activar' : l.estado, l.titular, l.correo])]);

@@ -8,7 +8,7 @@ Hay dos tipos de licencia y se distinguen por cómo empieza el código:
 | `CAM-` u otro prefijo | Instituciones. Cada escuela tiene su prefijo (CAM = Colegio de Audio México) | En la fecha del grupo, al cerrar el ciclo |
 | `AL-` | Códigos viejos | Nunca. Funcionan sin internet, como siempre |
 
-Cada licencia es para **una persona**: queda amarrada al correo con que se activa. Si la misma persona la abre en otro equipo, el anterior se cierra solo. Si alguien más intenta usar el código con otro correo, la app no lo deja.
+Cada licencia es para **una persona**: queda amarrada al correo con que se activa y funciona en **2 equipos a la vez** (por ejemplo, celular y computadora). Si la misma persona la abre en un tercer equipo, se cierra el que lleva más tiempo sin usarse. Si alguien más intenta usar el código con otro correo, la app no lo deja.
 
 La app revisa la licencia cada vez que se abre con internet. Sin conexión aguanta 15 días; después pide conectarse.
 

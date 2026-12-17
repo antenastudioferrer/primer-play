@@ -4,7 +4,7 @@
 'use strict';
 
 /* ---------- Configuración ---------- */
-const APP_VERSION = '1.18.1';           // súbelo en cada entrega (también en index.html: app.js?v=…)
+const APP_VERSION = '1.18.2';           // súbelo en cada entrega (también en index.html: app.js?v=…)
 const CONFIG = {
   contenidoUrl: 'contenido.json',      // en tu hosting: el mismo archivo que actualizas cada semana
   secreto: 'PP-HRMPUYVBAZI8XPAV',           // cámbialo antes de vender y úsalo igual en generador-codigos.html
@@ -85,7 +85,7 @@ const LIC = {
     suspendida: 'Esta licencia está suspendida. Escríbele a Antena Studio para revisarla.',
     vencida: 'Esta licencia ya venció. Pregunta en tu escuela o en Antena Studio cómo renovarla.',
     liberada: 'Esta licencia se desactivó. Pide un código nuevo a tu escuela o a Antena Studio.',
-    otra_sesion: 'Tu licencia se abrió en otro dispositivo, así que aquí se cerró. Para usarla aquí, vuelve a activarla con tu mismo correo.',
+    otra_sesion: 'Tu licencia ya está abierta en otros 2 equipos, así que aquí se cerró. Cada licencia funciona en 2 equipos a la vez. Para usarla aquí, vuelve a activarla con tu mismo correo.',
     limite_cambios: 'Esta licencia ya cambió de dispositivo varias veces. Escríbele a Antena Studio para liberarla.',
     correo: 'Escribe un correo válido. Con él queda amarrada tu licencia.',
     sin_config: 'La activación en línea todavía no está lista. Escríbele a Antena Studio.',
