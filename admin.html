@@ -9,7 +9,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Anton&family=Montserrat:wght@500;600;700;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
 <style>
 /* Panel privado de licencias de Primer Play. Rojo = clientes de Antena Studio. Azul = instituciones. */
 :root{--bg:#0e0e0e;--card:#171717;--ink:#f5f5f3;--mute:#a3a3a0;--line:rgba(255,255,255,.12);--cli:#ff2348;--ins:#3d8bff;--ok:#32d583;--warn:#fdb022}
@@ -57,6 +57,10 @@ td.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;
 .acc{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .nuevo{border:2px solid var(--cli);background:color-mix(in srgb,var(--cli) 10%,var(--card))}
 .nuevo .code{font-family:ui-monospace,monospace;font-size:26px;font-weight:800;letter-spacing:.04em}
+.tarjeta{display:grid;grid-template-columns:minmax(260px,1fr) minmax(260px,420px);gap:22px;align-items:start}@media(max-width:760px){.tarjeta{grid-template-columns:1fr}}
+.tarjeta img{width:100%;border-radius:16px;display:block;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.btn.wa{background:#25d366;border-color:#25d366;color:#062}
+pre.msg{white-space:pre-wrap;background:#0b0b0b;border:1px solid var(--line);border-radius:10px;padding:12px;font:13px/1.5 Archivo,system-ui;margin:12px 0 0;max-height:260px;overflow:auto}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;transition:transform .25s;z-index:20}
 .toast.on{transform:translateX(-50%)}
 .login{max-width:420px;margin:12vh auto;padding:0 18px}
@@ -70,6 +74,7 @@ td.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;
 <div id="app"></div>
 <div class="toast" id="toast"></div>
 <script src="licencias-config.js"></script>
+<script src="qrcode.js"></script>
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
@@ -86,10 +91,84 @@ function csv(nombre, filas) {
   const txt = '\ufeff' + filas.map(f => f.map(x => `"${String(x ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/csv;charset=utf-8' })); a.download = nombre; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
+const partes = l => { const [nombre, cancion] = String(l?.etiqueta || '').split(' — '); return { nombre: (nombre || '').trim(), cancion: (cancion || '').trim() }; };
 const msgCliente = (l) => {
-  const n = (l.etiqueta || '').split(' ')[0];
-  return `Hola${n ? ' ' + n : ''}, aquí está tu acceso a Primer Play, la app para lanzar tu música.\n\nÁbrela en tu celular con este enlace: ${enlace(l.codigo, n)}\n\nTu código: ${l.codigo}\nAl activar escribe tu nombre y tu correo. La licencia es personal y queda amarrada a tu correo.\n\nAntena Studio`;
+  const { nombre, cancion } = partes(l), n = nombre.split(' ')[0];
+  return `¡Hola${n ? ', ' + n : ''}! 🎧 Aquí está tu Primer Play${cancion ? ` para el lanzamiento de «${cancion}»` : ''}.
+
+1️⃣ Abre este link en tu celular (o escanea el QR de la tarjeta):
+${enlace(l.codigo, n)}
+
+2️⃣ Instálala: en iPhone toca Compartir → "Agregar a pantalla de inicio". En Android, menú ⋮ → "Instalar app".
+
+3️⃣ Ábrela, escribe tu nombre y tu correo y toca Activar. Tu código personal:
+
+${l.codigo}
+
+Tu licencia queda amarrada a tu correo: es solo para ti. Si cambias de celular, actívala con el mismo correo.
+
+Cualquier duda, aquí estoy. — Ferrer · Antena Studio`;
 };
+
+/* ---------- Tarjeta de bienvenida con QR (1080×1350) ---------- */
+const TJ = document.createElement('canvas'); TJ.width = 1080; TJ.height = 1350;
+function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function marca(c, x, y, hh) {
+  const n = 6, wd = hh * 34 / 36, step = wd / n, w = step * 0.58;
+  const g = c.createLinearGradient(x, y - hh / 2, x + wd, y + hh / 2); g.addColorStop(0, '#ff7a45'); g.addColorStop(.55, '#ff2348'); g.addColorStop(1, '#c2185b');
+  c.save(); c.shadowColor = 'rgba(255,35,72,.55)'; c.shadowBlur = hh * 0.25; c.fillStyle = g;
+  for (let i = 0; i < n; i++) { const xc = step * i + w / 2; const h = Math.max(w, hh * (1 - xc / wd * 0.92)); rr(c, x + step * i, y - h / 2, w, h, w / 2); c.fill(); }
+  c.restore(); return wd;
+}
+function qrDib(c, texto, x, y, size) {
+  const q = qrcode(0, 'M'); q.addData(texto); q.make();
+  const n = q.getModuleCount(), m = 3, cell = size / (n + m * 2);
+  c.fillStyle = '#fff'; rr(c, x, y, size, size, 22); c.fill(); c.fillStyle = '#0b0f22';
+  for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) c.fillRect(Math.floor(x + (k + m) * cell), Math.floor(y + (r + m) * cell), Math.ceil(cell), Math.ceil(cell));
+}
+function ajustar(c, txt, font, max) { let z = parseInt(font.match(/(\d+)px/)[1]); do { c.font = font.replace(/\d+px/, z + 'px'); z -= 2; } while (c.measureText(txt).width > max && z > 20); }
+function dibujarTarjeta(l) {
+  const c = TJ.getContext('2d'), W = 1080, H = 1350, { nombre, cancion } = partes(l), n = nombre.split(' ')[0] || 'artista';
+  c.clearRect(0, 0, W, H);
+  const bg = c.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#120c2a'); bg.addColorStop(1, '#0a0e20'); c.fillStyle = bg; c.fillRect(0, 0, W, H);
+  for (const [gx, gy, r, col] of [[160, 140, 520, 'rgba(255,35,72,.38)'], [980, 520, 560, 'rgba(60,70,220,.35)'], [200, 1250, 520, 'rgba(170,30,140,.30)']]) { const g = c.createRadialGradient(gx, gy, 0, gx, gy, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H); }
+  const mw = marca(c, 84, 128, 92);
+  c.fillStyle = '#d6dbea'; c.font = '700 22px Montserrat'; c.letterSpacing = '9px'; c.fillText('PRIMER', 84 + mw + 26, 104); c.letterSpacing = '0px';
+  c.fillStyle = '#fff'; c.font = '78px Anton, Impact'; c.fillText('PLAY', 84 + mw + 22, 172);
+  c.fillStyle = '#98a2b3'; c.font = '600 24px Montserrat'; c.textAlign = 'right'; c.fillText('Antena Studio', W - 84, 112); c.font = '500 20px Montserrat'; c.fillText('By Ferrer Leon', W - 84, 142); c.textAlign = 'left';
+  c.fillStyle = '#fff'; ajustar(c, `Hola, ${n}`, '104px Anton, Impact', W - 168); c.fillText(`Hola, ${n}`, 84, 330);
+  c.fillStyle = '#d6dbea'; c.font = '600 34px Montserrat';
+  c.fillText(cancion ? 'Tu app para lanzar' : 'Tu app para lanzar tu música', 84, 392);
+  if (cancion) { c.fillStyle = '#ff5a6e'; ajustar(c, `«${cancion}» ya está lista.`, '800 40px Montserrat', W - 168); c.fillText(`«${cancion}» ya está lista.`, 84, 444); }
+  else c.fillText('ya está lista.', 84, 440);
+  const y0 = 510; c.fillStyle = 'rgba(255,255,255,.06)'; rr(c, 84, y0, W - 168, 470, 34); c.fill(); c.strokeStyle = 'rgba(255,255,255,.14)'; c.lineWidth = 2; c.stroke();
+  qrDib(c, enlace(l.codigo, n), 124, y0 + 40, 390);
+  const tx = 560;
+  c.fillStyle = '#98a2b3'; c.font = '700 22px Montserrat'; c.letterSpacing = '5px'; c.fillText('TU CÓDIGO PERSONAL', tx, y0 + 92); c.letterSpacing = '0px';
+  c.fillStyle = '#fff'; ajustar(c, l.codigo, '700 46px "JetBrains Mono", ui-monospace, monospace', W - 84 - 40 - tx); c.fillText(l.codigo, tx, y0 + 160);
+  c.fillStyle = '#ff2348'; rr(c, tx, y0 + 200, 120, 6, 3); c.fill();
+  c.fillStyle = '#d6dbea'; c.font = '600 25px Montserrat';
+  ['Escanea el QR: tu código', 'ya viene escrito. Pon tu', 'nombre y tu correo y', 'toca Activar.'].forEach((t, i) => c.fillText(t, tx, y0 + 270 + i * 38));
+  c.fillStyle = '#98a2b3'; c.font = '500 19px Montserrat'; c.fillText('antenastudioferrer.github.io/primer-play', 124, y0 + 456);
+  const pasos = [['1', 'Abre el link', 'o escanea el QR con tu cámara.'], ['2', 'Instálala', 'iPhone: Compartir → Agregar a inicio.'], ['3', 'Actívala', 'Con tu nombre y tu correo.']];
+  const py = 1058, pw = (W - 168 - 40) / 3;
+  pasos.forEach(([k, t, sub], i) => {
+    const px = 84 + i * (pw + 20);
+    c.fillStyle = '#ff2348'; c.beginPath(); c.arc(px + 26, py + 4, 26, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#fff'; c.font = '800 28px Montserrat'; c.textAlign = 'center'; c.fillText(k, px + 26, py + 14); c.textAlign = 'left';
+    c.font = '800 28px Montserrat'; c.fillText(t, px, py + 76);
+    c.fillStyle = '#b8c0d4'; c.font = '500 21px Montserrat';
+    let lin = '', yy = py + 112; for (const w of sub.split(' ')) { if (c.measureText(lin + w).width > pw - 6) { c.fillText(lin.trim(), px, yy); lin = ''; yy += 28; } lin += w + ' '; } c.fillText(lin.trim(), px, yy);
+  });
+  c.fillStyle = 'rgba(255,255,255,.12)'; c.fillRect(84, 1252, W - 168, 2);
+  c.fillStyle = '#98a2b3'; c.font = '500 19px Montserrat'; c.fillText('Licencia personal · amarrada a tu correo · antenastudio.com', 84, 1292);
+  c.textAlign = 'right'; c.fillText('© ' + new Date().getFullYear() + ' Antena Studio', W - 84, 1292); c.textAlign = 'left';
+}
+async function fuentesListas() { try { await Promise.all(['78px Anton', '700 22px Montserrat', '500 22px Montserrat', '800 28px Montserrat', '600 25px Montserrat', '700 46px "JetBrains Mono"'].map(f => document.fonts.load(f))); } catch {} }
+async function pintarTarjeta() { const l = lic(U.tarjeta); const img = $('#tjImg'); if (!l || !img) return; await fuentesListas(); dibujarTarjeta(l); img.src = TJ.toDataURL('image/png'); }
+const blobTarjeta = () => new Promise(r => TJ.toBlob(r, 'image/png'));
+const archivoTarjeta = l => `Primer Play ${partes(l).nombre}.png`.replace(/[^\p{L}\p{N} ._-]/gu, '');
+function bajar(nombre, blob) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nombre; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
 
 const cfg = window.PP_LIC || {};
 const app = $('#app');
@@ -98,7 +177,7 @@ if (!cfg.url || !cfg.anon) {
   throw new Error('sin configuración');
 }
 const sb = createClient(cfg.url, cfg.anon);
-const U = { tab: 'cli', grupo: null, nuevo: null, buscar: '', grupos: [], lic: [] };
+const U = { tab: 'cli', grupo: null, nuevo: null, tarjeta: null, buscar: '', grupos: [], lic: [] };
 
 /* ---------- Sesión ---------- */
 function vistaLogin(msg = '') {
@@ -152,19 +231,20 @@ function pintar() {
     </div>
     ${U.tab === 'cli' ? vistaClientes(gc) : U.grupo ? vistaGrupo(U.grupos.find(g => g.id === U.grupo)) : vistaInstituciones(ins)}
   </main>`;
+  if (U.tab === 'cli' && U.tarjeta) pintarTarjeta();
   const b = $('#buscar'); if (b && U.enfocar) { b.focus(); b.setSelectionRange(b.value.length, b.value.length); U.enfocar = false; }
 }
 
 function filaLic(l, tipo) {
   const quien = l.titular ? `${esc(l.titular)}<br><span class="small mute">${esc(l.correo)}</span>` : '<span class="mute">—</span>';
   return `<tr>
-    ${tipo === 'cli' ? `<td><b>${esc(l.etiqueta || 'Sin nombre')}</b></td>` : ''}
+    ${tipo === 'cli' ? `<td><b>${esc(partes(l).nombre || 'Sin nombre')}</b>${partes(l).cancion ? `<br><span class="small mute">«${esc(partes(l).cancion)}»</span>` : ''}</td>` : ''}
     <td class="code">${esc(l.codigo)}</td>
     <td><span class="chip ${l.estado}">${l.estado === 'libre' ? 'sin activar' : l.estado}</span>${l.cambios_dispositivo ? `<br><span class="small mute">${l.cambios_dispositivo} cambio${l.cambios_dispositivo > 1 ? 's' : ''} de equipo</span>` : ''}</td>
     <td>${quien}</td>
     <td class="hide-m small mute">${l.canjeada ? fecha(l.canjeada) : ''}</td>
     <td><div class="acc">
-      ${tipo === 'cli' ? `<button class="btn sm" data-a="msg" data-c="${esc(l.codigo)}">Copiar mensaje</button>` : `<button class="btn sm" data-a="link" data-c="${esc(l.codigo)}">Copiar enlace</button>`}
+      ${tipo === 'cli' ? `<button class="btn sm" data-a="tarjeta" data-c="${esc(l.codigo)}">Tarjeta QR</button>` : `<button class="btn sm" data-a="link" data-c="${esc(l.codigo)}">Copiar enlace</button>`}
       ${l.estado === 'suspendida' ? `<button class="btn sm" data-a="reactivar" data-c="${esc(l.codigo)}">Reactivar</button>` : `<button class="btn sm" data-a="suspender" data-c="${esc(l.codigo)}">Suspender</button>`}
       ${l.estado !== 'libre' ? `<button class="btn sm" data-a="liberar" data-c="${esc(l.codigo)}">Liberar</button>` : ''}
     </div></td></tr>`;
@@ -178,16 +258,27 @@ const filtrar = lista => { const q = U.buscar.trim().toLowerCase(); return q ? l
 function vistaClientes(gc) {
   if (!gc) return '<div class="vacio">Falta el grupo de clientes. Vuelve a correr licencias.sql.</div>';
   const lista = U.lic.filter(l => l.grupo_id === gc.id);
-  const n = U.nuevo && lista.find(l => l.codigo === U.nuevo);
+  const n = U.tarjeta && lista.find(l => l.codigo === U.tarjeta);
   return `
   <h1>Clientes Antena Studio</h1>
   <p class="mute">Una licencia por cliente del estudio. Pago único, sin vencimiento. Códigos que empiezan con <span class="pref cli">PP</span>.</p>
   <form class="card" id="fCli"><div class="row">
     <div><label for="cliNombre">Nombre del cliente</label><input id="cliNombre" required placeholder="Ej. Isaías Olguín" autocomplete="off"></div>
+    <div><label for="cliCancion">Canción <span style="font-weight:500">(opcional)</span></label><input id="cliCancion" placeholder="Ej. 5mentarios" autocomplete="off"></div>
     <button class="btn cli">Crear licencia</button></div></form>
-  ${n ? `<div class="card nuevo"><p class="small mute">Licencia nueva para <b style="color:#fff">${esc(n.etiqueta)}</b></p><div class="code">${esc(n.codigo)}</div>
-    <div class="acc" style="justify-content:flex-start;margin-top:12px"><button class="btn cli" data-a="msg" data-c="${esc(n.codigo)}">Copiar mensaje</button>
-    <a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msgCliente(n))}">Enviar por WhatsApp</a></div></div>` : ''}
+  ${n ? `<div class="card nuevo"><div class="tarjeta">
+    <div><p class="small mute">${U.nuevo === n.codigo ? 'Licencia nueva para' : 'Tarjeta de'} <b style="color:#fff">${esc(partes(n).nombre)}</b>${partes(n).cancion ? ` · «${esc(partes(n).cancion)}»` : ''}</p><div class="code">${esc(n.codigo)}</div>
+      <div class="acc" style="justify-content:flex-start;margin-top:14px">
+        <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msgCliente(n))}">Enviar por WhatsApp</a>
+        <button class="btn" data-a="compartir">Compartir tarjeta</button>
+        <button class="btn" data-a="png">Descargar tarjeta</button>
+        <button class="btn" data-a="msg" data-c="${esc(n.codigo)}">Copiar mensaje</button>
+        <button class="btn sm" data-a="cerrarTj">Cerrar</button>
+      </div>
+      <p class="small mute" style="margin-top:10px">Manda la tarjeta y el mensaje juntos. En el estudio, el cliente puede escanear el QR directo de tu pantalla.</p>
+      <pre class="msg">${esc(msgCliente(n))}</pre></div>
+    <div><img id="tjImg" alt="Tarjeta de bienvenida de ${esc(partes(n).nombre)}"></div>
+  </div></div>` : ''}
   <div class="stats card"><div><b>${gc.generados}</b><span>licencias</span></div><div><b>${gc.activas}</b><span>activas</span></div><div><b>${gc.libres}</b><span>sin activar</span></div><div><b>${gc.suspendidas}</b><span>suspendidas</span></div></div>
   <div class="row" style="margin-top:16px"><div><input id="buscar" placeholder="Buscar cliente, código o correo" value="${esc(U.buscar)}"></div></div>
   ${tabla(filtrar(lista), 'cli')}`;
@@ -247,7 +338,7 @@ async function cambiar(codigo, campos, ok) {
 
 document.addEventListener('click', async e => {
   const t = e.target.closest('[data-tab],[data-a],[data-grupo]'); if (!t) return;
-  if (t.dataset.tab) { U.tab = t.dataset.tab; U.grupo = null; U.buscar = ''; U.nuevo = null; return pintar(); }
+  if (t.dataset.tab) { U.tab = t.dataset.tab; U.grupo = null; U.buscar = ''; U.nuevo = null; U.tarjeta = null; return pintar(); }
   if (t.dataset.grupo) { U.grupo = t.dataset.grupo; U.buscar = ''; scrollTo(0, 0); return pintar(); }
   const c = t.dataset.c, g = U.grupos.find(x => x.id === U.grupo);
   switch (t.dataset.a) {
@@ -255,6 +346,14 @@ document.addEventListener('click', async e => {
     case 'recargar': await refrescar(); return toast('Al día');
     case 'volver': U.grupo = null; U.buscar = ''; return pintar();
     case 'msg': return copiar(msgCliente(lic(c)));
+    case 'tarjeta': U.tarjeta = c; U.nuevo = null; scrollTo({ top: 0, behavior: 'smooth' }); return pintar();
+    case 'cerrarTj': U.tarjeta = null; U.nuevo = null; return pintar();
+    case 'png': { const l = lic(U.tarjeta); return bajar(archivoTarjeta(l), await blobTarjeta()); }
+    case 'compartir': {
+      const l = lic(U.tarjeta), b = await blobTarjeta(), f = new File([b], archivoTarjeta(l), { type: 'image/png' });
+      if (navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f], text: msgCliente(l) }); return; } catch (er) { if (er?.name === 'AbortError') return; } }
+      bajar(archivoTarjeta(l), b); return toast('Tarjeta descargada. Adjúntala en WhatsApp con el mensaje.');
+    }
     case 'link': return copiar(enlace(c));
     case 'suspender': if (confirm(`¿Suspender ${c}? La app se bloquea en ese dispositivo la próxima vez que se conecte.`)) cambiar(c, { estado: 'suspendida' }, 'Suspendida'); return;
     case 'reactivar': { const l = lic(c); cambiar(c, { estado: l.correo ? 'activa' : 'libre' }, 'Reactivada'); return; }
@@ -294,12 +393,12 @@ document.addEventListener('input', e => {
 document.addEventListener('submit', async e => {
   e.preventDefault(); const f = e.target, btn = f.querySelector('button'); 
   if (f.id === 'fCli') {
-    const nombre = $('#cliNombre').value.trim(); if (!nombre) return;
+    const nombre = $('#cliNombre').value.trim().replace(/ — /g, ' - '), cancion = $('#cliCancion').value.trim().replace(/ — /g, ' - '); if (!nombre) return;
     btn.disabled = true;
-    const { data, error } = await sb.rpc('crear_codigos', { p_grupo: grupoCli().id, p_cantidad: 1, p_etiqueta: nombre });
+    const { data, error } = await sb.rpc('crear_codigos', { p_grupo: grupoCli().id, p_cantidad: 1, p_etiqueta: cancion ? `${nombre} — ${cancion}` : nombre });
     btn.disabled = false;
     if (error) return toast('No se pudo crear');
-    U.nuevo = data[0]; U.buscar = ''; return refrescar();
+    U.nuevo = U.tarjeta = data[0]; U.buscar = ''; return refrescar();
   }
   if (f.id === 'fIns') {
     const pref = $('#iPref').value.trim().toUpperCase();
