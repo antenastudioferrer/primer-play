@@ -177,7 +177,7 @@ if (!cfg.url || !cfg.anon) {
   throw new Error('sin configuración');
 }
 const sb = createClient(cfg.url, cfg.anon);
-const U = { tab: 'cli', grupo: null, nuevo: null, tarjeta: null, buscar: '', grupos: [], lic: [] };
+const U = { tab: location.hash === '#instituciones' ? 'ins' : 'cli', grupo: null, nuevo: null, tarjeta: null, buscar: '', grupos: [], lic: [] };
 
 /* ---------- Sesión ---------- */
 function vistaLogin(msg = '') {
